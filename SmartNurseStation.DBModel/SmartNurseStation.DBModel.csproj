@@ -1,0 +1,45 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+    <NoWarn>1701;1702;CS8618;</NoWarn>
+    <Platforms>AnyCPU;x86;ARM32;x64</Platforms>
+    <Configurations>Debug;Release;DemoRelease</Configurations>
+  </PropertyGroup>
+
+
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <NoWarn>1701;1702;CS8618;</NoWarn>
+    <Platforms>AnyCPU;x86;ARM32;x64</Platforms>
+    <Configurations>Debug;Release;DemoRelease</Configurations>
+  </PropertyGroup>
+
+
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x86'">
+    <NoWarn>1701;1702;CS8618;</NoWarn>
+    <Platforms>AnyCPU;x86</Platforms>
+  </PropertyGroup>
+
+
+
+  <ItemGroup>
+    <Compile Remove="TagModel\BedLabel.cs" />
+    <Compile Remove="TagModel\Label.cs" />
+    <Compile Remove="TagModel\LabelRefreshMsg.cs" />
+  </ItemGroup>
+
+
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="6.0.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SmartNurseStation.Common\SmartNurseStation.Common.csproj" />
+    <ProjectReference Include="..\SmartNurseStation.ViewModel\SmartNurseStation.ViewModel.csproj" />
+  </ItemGroup>
+
+</Project>

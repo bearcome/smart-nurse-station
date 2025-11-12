@@ -1,0 +1,15 @@
+@page "/welcome"
+
+<h1>Hello, world!</h1>
+
+Welcome to your new app.
+
+<SurveyPrompt Title="How is Blazor working for you?" />
+
+
+
+<Button Text="AutoSpeech" OnClickWithoutRender="@(async ()=> await AutoAlarm("20床剩余药液100ml 剩余时间21分钟"))" ></Button>
+
+<Button Text="SpeechService" OnClickWithoutRender="@(async ()=> await SpeechService.Play("21床剩余药液100ml 剩余时间21分钟"))" ></Button>
+<Handwritten />
+

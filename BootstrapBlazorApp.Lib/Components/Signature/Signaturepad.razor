@@ -1,0 +1,152 @@
+
+<style>
+    
+    .signature-pad-body {
+        display: -webkit-box;
+        display: -ms-flexbox;
+        display: flex;
+        -webkit-box-pack: center;
+        -ms-flex-pack: center;
+        justify-content: center;
+        -webkit-box-align: center;
+        -ms-flex-align: center;
+        align-items: center;
+        height: 600px;
+        width: 100%;
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        -ms-user-select: none;
+        user-select: none;
+        margin: 0;
+        padding: 32px 16px;
+        font-family: Helvetica, Sans-Serif;
+    }
+
+    .signature-pad {
+        position: relative;
+        display: -webkit-box;
+        display: -ms-flexbox;
+        display: flex;
+        -webkit-box-orient: vertical;
+        -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+        flex-direction: column;
+        font-size: 10px;
+        width: 100%;
+        height: 100%;
+        max-width: 1000px;
+      /*  max-width: 650px;*/
+        max-height: 600px;
+        border: 1px solid #e8e8e8;
+        background-color: #fff;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.27), 0 0 40px rgba(0, 0, 0, 0.08) inset;
+        border-radius: 4px;
+        padding: 16px;
+    }
+
+        .signature-pad::before,
+        .signature-pad::after {
+            position: absolute;
+            z-index: -1;
+            content: "";
+            width: 40%;
+            height: 10px;
+            bottom: 10px;
+            background: transparent;
+            box-shadow: 0 8px 12px rgba(0, 0, 0, 0.4);
+        }
+
+        .signature-pad::before {
+            left: 20px;
+            -webkit-transform: skew(-3deg) rotate(-3deg);
+            transform: skew(-3deg) rotate(-3deg);
+        }
+
+        .signature-pad::after {
+            right: 20px;
+            -webkit-transform: skew(3deg) rotate(3deg);
+            transform: skew(3deg) rotate(3deg);
+        }
+
+    .signature-pad--body {
+        position: relative;
+        -webkit-box-flex: 1;
+        -ms-flex: 1;
+        flex: 1;
+        border: 1px solid #f4f4f4;
+    }
+
+        .signature-pad--body
+        canvas {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 4px;
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.02) inset;
+        }
+
+    .signature-pad--footer {
+        color: #C3C3C3;
+        text-align: center;
+        font-size: 1.2em;
+        margin-top: 8px;
+    }
+
+    .signature-pad--actions {
+        display: -webkit-box;
+        display: -ms-flexbox;
+        display: flex;
+        -webkit-box-pack: justify;
+        -ms-flex-pack: justify;
+        justify-content: space-between;
+        margin-top: 8px;
+    }
+
+</style>
+<div class="signature-pad-body">
+    <div @ref="SignaturepadElement" class="signature-pad">
+        <div class="signature-pad--body">
+            <canvas width="614" style="touch-action: none; user-select: none;" height="242"></canvas>
+        </div>
+        <div class="signature-pad--footer">
+            <div class="description">@SignAboveLabel</div>
+
+            <div class="signature-pad--actions">
+                <div>
+                    
+                    <button type="button" class="text-light bg-dark" color="rgb(0,0,0)" data-action="change-color">黑色</button>
+                    <button type="button" class="text-light bg-danger" color="rgb(255,0,0)" data-action="change-color">红色</button>
+                    <button type="button" class="text-dark bg-success" color="rgb(0,255,0)" data-action="change-color">绿色</button>
+                    <button type="button" class="text-dark bg-primary" color="rgb(0,0,255)" data-action="change-color">蓝色</button>
+
+                    <button type="button" class="ms-1 bg-warning" data-action="clear">清空</button>
+                    <button type="button" class="bg-warning" data-action="undo">撤销</button>
+
+                </div>
+                <div>
+                    @if (EnableSaveBase64Btn)
+                    {
+                        <button type="button" class="@BtnCssClass" data-action="save-base64">@SaveBase64BtnTitle</button>
+                    }
+                    @if (EnableSavePNGBtn)
+                    {
+                        <button type="button" class="@BtnCssClass" data-action="save-png">@SavePNGBtnTitle</button>
+                    }
+                    @if (EnableSaveJPGBtn)
+                    {
+                        <button type="button" class="@BtnCssClass" data-action="save-jpg">@SaveJPGBtnTitle</button>
+                    }
+                    @if (EnableSaveSVGBtn)
+                    {
+                        <button type="button" class="@BtnCssClass" data-action="save-svg">@SaveSVGBtnTitle</button>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+

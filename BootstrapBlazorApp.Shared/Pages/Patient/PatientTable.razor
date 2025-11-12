@@ -1,0 +1,45 @@
+@page "/patient/index"
+
+
+<div class="form-inline  pb-3">
+    <div class="row">
+        <div class="form-group col-3 col-sm-3">
+            <BootstrapInput @bind-Value="@SearchModel.PatientName" TValue="string" placeholder="姓名" />
+        </div>
+        <div class="form-group col-3 col-sm-3">
+            <BootstrapInput @bind-Value="@SearchModel.BedNO" TValue="string" placeholder="床位号" />
+        </div>
+        <div class="form-group col-2 col-sm-2">
+            <Button ButtonType="ButtonType.Button" Icon="fa fa-fw fa-search" Text="搜索" OnClick="@(async()=>await TableRel.OnSearch())" IsAsync="true" />
+            <Button ButtonType="ButtonType.Button" Icon="fa fa-plus-circle" Text="新增" OnClick="@(async()=>await OnAddPatient())" IsAsync="true" />
+        </div>
+    </div>
+</div>
+
+
+<Table TItem="PatientInfo" @ref="TableRel" 
+       IsPagination="true" PageItemsSource="@PageItemsSource"
+       IsStriped="true" IsBordered="true"
+       ShowToolbar="false" ShowDefaultButtons="false" ShowSearch="false" IsMultipleSelect="false"
+       ShowExtendButtons="true" ExtendButtonColumnWidth="240"
+       OnQueryAsync="@OnQueryAsync">
+  
+    <TableColumns >
+        <TableColumn @bind-Field="@context.PatientName" Width="180" />
+        <TableColumn @bind-Field="@context.BedNO" Width="100" />
+        <TableColumn @bind-Field="@context.InHospitalDate" FormatString="yyyy-MM-dd" />
+        <TableColumn @bind-Field="@context.Gender"/>
+        <TableColumn @bind-Field="@context.Age"  Formatter="AgeFormatter.IntAgeFormatter" />
+    </TableColumns>
+    <RowButtonTemplate>
+        <TableCellButton Size="Size.ExtraSmall" Color="Color.Success" Icon="fa fa-edit" Text="编辑" OnClickWithoutRender="@(async() =>await OnEditPatient(context))" />
+        <TableCellButton Size="Size.ExtraSmall" IsShow="context.InfusionPumpId==null"  Color="Color.Success" Icon="fa fa-play-circle-o" Text="关联输液泵" OnClick="@(async() =>await BindPump(context))" />
+        <TableCellPopconfirmButton  Size="Size.ExtraSmall" IsShow="context.InfusionPumpId!=null" Color="Color.Warning" Icon="fa fa-stop-circle-o" Text="解绑输液泵" OnConfirm="@(async () =>await UnBindPump(context))" />
+        <TableCellPopconfirmButton   Size="Size.ExtraSmall" Color="Color.Primary"  Icon="fa fa-sign-out" Text="出院" OnConfirm="@(async () => await OnLeave(context))" />
+    </RowButtonTemplate>
+</Table>
+
+
+
+
+

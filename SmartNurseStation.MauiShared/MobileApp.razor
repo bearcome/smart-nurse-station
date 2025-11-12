@@ -1,0 +1,24 @@
+
+
+<BootstrapBlazorRoot>
+    <CascadingAuthenticationState>
+        <Router AppAssembly="@typeof(EmptyLayout).Assembly"  PreferExactMatches="@true">
+            <Found Context="routeData">
+                <PageTitle>智慧护士站</PageTitle>
+                <AuthorizeRouteView RouteData="@routeData" DefaultLayout="@typeof(EmptyLayout)"  >
+                    <NotAuthorized>
+                        <RedirectToLogin RedirectUrl="/mobile/login"></RedirectToLogin>
+                    </NotAuthorized>
+                </AuthorizeRouteView>
+            </Found>
+            <NotFound>
+                <PageTitle>智慧护士站</PageTitle>
+                <LayoutView Layout="@typeof(EmptyLayout)">
+                    <h1>Sorry</h1>
+                    <p>Sorry, there's nothing at this address.</p>
+                    @*<RedirectToLogin RedirectUrl="/mobile/login"></RedirectToLogin>*@
+                </LayoutView>
+            </NotFound>
+        </Router>
+    </CascadingAuthenticationState>
+</BootstrapBlazorRoot>

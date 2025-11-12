@@ -1,0 +1,20 @@
+
+
+<ValidateForm class="form-inline" OnValidSubmit="AddOrUpdateRoom" Model="RoomModel">
+    <div class="row">
+        <div class="form-group col-12 col-sm-12">
+            <BootstrapInput @bind-Value="@RoomModel.RoomNO" DisplayText="病房" />
+        </div>
+        <div class="form-group col-12 col-sm-12 pt-2">
+            @if(DeptSelectItems!=null)
+            {
+                <Select @bind-Value="@RoomModel.DepartmentId" Items="DeptSelectItems" DisplayText="病房" />
+            }
+        </div>
+        
+        <div class="form-group col-12 text-center pt-2">
+            <Button ButtonType="@ButtonType.Submit" Icon="fa fa-fw fa-save" IsAsync="true" Text="提交表单" />
+        </div>
+
+    </div>
+</ValidateForm>

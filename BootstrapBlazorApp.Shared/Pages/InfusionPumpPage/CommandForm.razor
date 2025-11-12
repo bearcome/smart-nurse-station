@@ -1,0 +1,172 @@
+
+<style>
+    .row>div{
+        padding-bottom:0.25rem;
+    }
+</style>
+
+@if(InfusionPumpCardInfo!=null && InfusionPumpCardInfo.InfusionPumpStatus!=null)
+{
+    <div class="row">
+        <div class="col-4">
+            <Button IsDisabled="InfusionPumpCardInfo?.InfusionPumpStatus.RunMode == RunModeEnum.Flow" Text="流速模式" OnClickWithoutRender="async()=>{await SendCommand( PumpCommandEnum.SwitchToFlowSpeed);InfusionPumpCardInfo.InfusionPumpStatus.RunMode = RunModeEnum.Flow;this.StateHasChanged();}"/>
+        </div>
+
+        <div class="col-4">
+            <Button IsDisabled="InfusionPumpCardInfo?.InfusionPumpStatus.RunMode == RunModeEnum.Drop" Text="滴速模式" OnClickWithoutRender="async()=>{await SendCommand( PumpCommandEnum.SwitchToDropSpeed);InfusionPumpCardInfo.InfusionPumpStatus.RunMode = RunModeEnum.Drop;this.StateHasChanged();}"/>
+        </div>
+        
+        <div class="col-4">
+            <Button IsDisabled="InfusionPumpCardInfo?.InfusionPumpStatus.RunMode == RunModeEnum.Manual" Text="手动模式" OnClickWithoutRender="async()=>{await SendCommand( PumpCommandEnum.SwitchToManual);InfusionPumpCardInfo.InfusionPumpStatus.RunMode = RunModeEnum.Manual;this.StateHasChanged();}"/>
+        </div>
+
+       @* <div class="col-4">
+            <Button IsDisabled="InfusionPumpCardInfo?.InfusionPumpStatus.RunMode == RunModeEnum.Time" Text="时间模式" OnClickWithoutRender="async()=>{await SendCommand( PumpCommandEnum.SwitchToTime);InfusionPumpCardInfo.InfusionPumpStatus.RunMode = RunModeEnum.Time;this.StateHasChanged();}"/>
+        </div>*@
+
+        <div class="col-4">
+            <Button Text="开始" IsDisabled="InfusionPumpCardInfo?.InfusionPumpStatus.RunStatus== RunStatusEnum.Running" OnClickWithoutRender="async()=>await SendCommand( PumpCommandEnum.StartToExecute)"/>
+        </div>
+        <div class="col-4">
+            <Button Text="停止" IsDisabled="InfusionPumpCardInfo?.InfusionPumpStatus.RunStatus == RunStatusEnum.Stop" OnClickWithoutRender="async()=>await SendCommand( PumpCommandEnum.StopExecute)"/>
+        </div>
+        @*
+            暂不支持远程设置
+            <div class="col-4">
+            <Button Text="累计量清零" OnClickWithoutRender="async()=>await ResetCumulative()"/>
+        </div>*@
+       
+    </div>
+     <div class="row">
+            @*<div class="col-2 col-form-label">
+               <span>管型</span>
+            </div>
+            <div class="col-7">
+                <Select @bind-Value="InfusionPumpCardInfo.InfusionPumpStatus.Pipe" ></Select>
+            </div>
+            <div class="col-3">
+                <Button Text="下发" OnClickWithoutRender="async()=>await SendConfig(0x00)"/>
+            </div>*@
+
+        @if (InfusionPumpCardInfo.InfusionPumpStatus.RunMode == RunModeEnum.Flow)
+        {
+            <div class="col-2 col-form-label text-body text-center">
+               <span>流速</span>
+            </div>
+            <div class="col-7">
+                <BootstrapInputNumber Color="Color.Success"   ShowButton="true" @bind-Value="InfusionPumpCardInfo.InfusionPumpStatus.FlowVelocity" Min="3" Max="600" ></BootstrapInputNumber>
+            </div>
+            <div class="col-3">
+                <Button Text="下发" OnClickWithoutRender="async()=>await SendConfig(0x01)"/>
+            </div>
+        }
+        @if (InfusionPumpCardInfo.InfusionPumpStatus.RunMode == RunModeEnum.Drop)
+        {
+             <div class="col-2 col-form-label text-body text-center">
+               <span>滴速</span>
+            </div>
+            <div class="col-7">
+                <BootstrapInputNumber Color="Color.Success"   ShowButton="true" @bind-Value="@InfusionPumpCardInfo.InfusionPumpStatus.DropVelocity" Min="1" Max="200"  ></BootstrapInputNumber>
+            </div>
+            <div class="col-3">
+                <Button Text="下发" OnClickWithoutRender="async()=>await SendConfig(0x02)"/>
+            </div>
+        }
+        @if (InfusionPumpCardInfo.InfusionPumpStatus.RunMode == RunModeEnum.Time)
+        {
+            <div class="col-2 col-form-label text-body text-center">
+               <span>时间</span>
+            </div>
+            <div class="col-7">
+                <BootstrapInputNumber Color="Color.Success"   ShowButton="true" @bind-Value="@InfusionPumpCardInfo.InfusionPumpStatus.TimeValue"  ></BootstrapInputNumber>
+            </div>
+            <div class="col-3">
+                <Button Text="下发" OnClickWithoutRender="async()=>await SendConfig(0x08)"/>
+            </div>
+        }
+
+            
+
+            <div class="col-2 col-form-label text-body text-center">
+               <span>预置量</span>
+            </div>
+            <div class="col-7">
+                <BootstrapInputNumber Color="Color.Success"   ShowButton="true"  @bind-Value="@InfusionPumpCardInfo.InfusionPumpStatus.Preset"  Min="1" Max="999" ></BootstrapInputNumber>
+            </div>
+            <div class="col-3">
+                <Button Text="下发" OnClickWithoutRender="async()=>await SendConfig(0x03)"/>
+            </div>
+
+          @*   <div class="col-2 col-form-label">
+               <span>累计量</span>
+            </div>
+           <div class="col-7">
+                <BootstrapInputNumber Color="Color.Success"   ShowButton="true" @bind-Value="@InfusionPumpCardInfo.InfusionPumpStatus.Cumulative"   Min="1" Max="999" ></BootstrapInputNumber>
+            </div>
+            <div class="col-3">
+                <Button Text="下发" OnClickWithoutRender="async()=>await SendConfig(0x04)"/>
+            </div>*@
+
+            <div class="col-2 col-form-label text-body text-center">
+               <span>加温</span>
+            </div>
+            <div class="col-7">
+                @if (InfusionPumpCardInfo.InfusionPumpStatus.RunMode == RunModeEnum.Manual)
+                {
+                    <BootstrapInputNumber  Color="Color.Success"  @bind-Value="HeatingVal"  ShowButton="true"  OnValueChanged="HeatingNumberChanged"  Min="37" Max="41" ></BootstrapInputNumber>
+                }
+                else
+                {
+                    <Select @bind-Value="HeatingSelectVal" OnSelectedItemChanged="HeatingSelectChanged"></Select>
+                }
+            </div>
+            <div class="col-3">
+                <Button Text="下发" OnClickWithoutRender="async()=>await SendConfig(0x05)"/>
+            </div>
+
+            <div class="col-2 col-form-label text-body text-center">
+               <span>第几瓶</span>
+            </div>
+            <div class="col-7">
+                <BootstrapInputNumber Color="Color.Success"   ShowButton="true" @bind-Value="@InfusionPumpCardInfo.InfusionPumpStatus.WhichBottle" Min="0" Max="@byte.MaxValue.ToString()" ></BootstrapInputNumber>
+            </div>
+            <div class="col-3">
+                <Button Text="下发" OnClickWithoutRender="async()=>await SendConfig(0x06)"/>
+            </div>
+
+             <div class="col-2 col-form-label text-body text-center">
+               <span>共几瓶</span>
+            </div>
+             <div class="col-7">
+                <BootstrapInputNumber Color="Color.Success"   ShowButton="true" @bind-Value="@InfusionPumpCardInfo.InfusionPumpStatus.TotalBottle" Min="0" Max="@byte.MaxValue.ToString()" ></BootstrapInputNumber>
+            </div>
+            <div class="col-3">
+                <Button Text="下发" OnClickWithoutRender="async()=>await SendConfig(0x07)"/>
+            </div>
+
+             <div class="col-2 col-form-label text-body text-center">
+               <span>姓名</span>
+            </div>
+            <div class="col-7">
+                <BootstrapInput  @bind-Value="@InfusionPumpCardInfo.InfusionPumpStatus.PatientName" ></BootstrapInput>
+            </div>
+            <div class="col-3">
+                <Button Text="下发" OnClickWithoutRender="async()=>await SendConfig(0x08)"/>
+            </div>
+
+
+             <div class="col-2 col-form-label text-body text-center">
+               <span>病案号</span>
+            </div>
+              <div class="col-7">
+                <BootstrapInput  @bind-Value="@InfusionPumpCardInfo.InfusionPumpStatus.PatientIdentify" ></BootstrapInput>
+            </div>
+            <div class="col-3">
+                <Button Text="下发" OnClickWithoutRender="async()=>await SendConfig(0x09)"/>
+            </div>
+
+        </div>
+
+    
+}
+

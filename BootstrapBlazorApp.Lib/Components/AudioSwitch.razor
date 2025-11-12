@@ -1,0 +1,14 @@
+@if (VoiceOption != null)
+{
+    <div style="cursor: pointer;" @onclick="()=>VoiceOption.SwitchOn=!VoiceOption.SwitchOn">
+        @if (VoiceOption.SwitchOn)
+        {
+            <i class="fa fa-bell h4 my-0 px-1"></i>
+        }
+        @if (!VoiceOption.SwitchOn)
+        {
+            <i class="fa fa-bell-slash h4 my-0 px-1"></i>
+        }
+    </div>
+}
+

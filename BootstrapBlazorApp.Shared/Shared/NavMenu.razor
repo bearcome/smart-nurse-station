@@ -1,0 +1,66 @@
+
+ <Nav Alignment="@Alignment.Left" style="padding-left:10%;flex:auto;height:50px;">
+    <NavLink  class="nav-link text-center" href="/patient/overview">信息一览表</NavLink >
+    <NavLink  class="nav-link text-center" href="/infusionpump/overview">输液监护</NavLink >
+    <NavLink  class="nav-link text-center" href="/info/overview">信息看板</NavLink >
+    <NavLink  class="nav-link text-center" href="/patient/index">患者管理</NavLink >
+    <NavLink  class="nav-link text-center dropdown-toggle" href="#" id="navbarDarkDropdownMenuLink" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+        系统管理
+    </NavLink > 
+
+    <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="navbarDarkDropdownMenuLink">
+       
+        <li>
+            <a class="nav-link text-center" href="/shiftrecord/index">交班记录</a>
+        </li>
+        <li>
+            <a class="nav-link text-center" href="/notice/index">通知管理</a>
+        </li>
+         <AuthorizeView Context="authorizeContext" Roles="@nameof(SmartNurseStation.DBModel.Role.Admin)">
+            <Authorized>
+                 <li>
+                    <a class="nav-link text-center" href="/department/index">科室管理</a>
+                </li>
+                <li>
+                    <a class="nav-link text-center" href="/room/index">病房管理</a>
+                </li>
+                <li>
+                    <a class="nav-link text-center" href="/bed/index">床位管理</a>
+                </li>
+                <li>
+                    <a class="nav-link text-center" href="/user/index">用户管理</a>
+                </li>
+                 <li>
+                    <a class="nav-link text-center" href="/pump/index">输液泵管理</a>
+                </li>
+                 <li>
+                    <a class="nav-link text-center" href="/watch/index">腕表管理</a>
+                </li>
+                <li>
+                    <a class="nav-link text-center" href="/nurse/index">护士管理</a>
+                </li>
+                <li>
+                    <a class="nav-link text-center" href="/etag/index">床牌管理</a>
+                </li>
+               
+                <li>
+                    <a class="nav-link text-center" href="/estation/index">床牌基站管理</a>
+                </li>
+                <li>
+                    <a class="nav-link text-center" href="/etagbind/index">床牌绑定</a>
+                </li>
+            </Authorized>
+        </AuthorizeView>
+        <AuthorizeView Context="authorizeContext" Roles="@nameof(SmartNurseStation.DBModel.Role.SysAdmin)">
+            <Authorized>
+                <li>
+                    <a class="nav-link text-center" href="/infusionpump/setting">输液阈值设置</a>
+                </li>
+            </Authorized>
+        </AuthorizeView>
+        
+       
+
+    </ul>
+</Nav>
+               

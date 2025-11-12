@@ -1,0 +1,29 @@
+@page "/etagbind/index"
+@using SmartNurseStation.ViewModel.ETagBind
+
+
+<div class="form-inline  pb-3">
+    <div class="row">
+        <div class="form-group col-3 col-sm-3">
+           <Button ButtonType="ButtonType.Button" Icon="fa fa-plus-circle" Text="新增" OnClick="@(async()=>await OnAdd())" IsAsync="true" />
+        </div>
+    </div>
+</div>
+<Table TItem="EtagBindView" @ref="TableRel"
+       IsPagination="true" PageItemsSource="@PageItemsSource"
+       IsStriped="true" IsBordered="true" ShowExtendButtons="true"
+       ShowSearch="false" IsMultipleSelect="false" ShowDefaultButtons="false" ShowDeleteButton="true"
+       OnQueryAsync="OnQueryAsync">
+    <TableColumns>
+        <TableColumn @bind-Field="@context.ETagId" />
+        <TableColumn @bind-Field="@context.ETagName" />
+        <TableColumn @bind-Field="@context.EStationId" Lookup="StationLookup"/>
+        <TableColumn @bind-Field="@context.ETagModle" />
+        <TableColumn @bind-Field="@context.BindTargetId" Lookup="BindTargetLookup" />
+        <TableColumn @bind-Field="@context.TemplateId" Lookup="TemplateLookup" />
+        <TableColumn @bind-Field="@context.EtagType" />
+    </TableColumns>
+    <RowButtonTemplate>
+        <TableCellButton Size="Size.ExtraSmall" Color="Color.Warning" Icon="fa fa-stop-circle-o" Text="删除" @onclick="@(async () => await OnDelete(context) )" />
+    </RowButtonTemplate>
+</Table>

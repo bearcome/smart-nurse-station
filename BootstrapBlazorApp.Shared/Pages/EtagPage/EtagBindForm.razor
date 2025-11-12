@@ -1,0 +1,44 @@
+
+ <ValidateForm class="form-inline p-2" OnValidSubmit="AddAsync" Model="EtagBindRel">
+        <div class="row">
+
+            <div class="form-group col-6 p-1">
+            @if (EtagSelectItems != null)
+            {
+                <Select @bind-Value="EtagBindRel.ETagId" Items="EtagSelectItems" DisplayText="墨水瓶" />
+            }
+            </div>
+            <div class="form-group col-6 p-1">
+            @if (StationSelectItems != null)
+            {
+                <Select @bind-Value="EtagBindRel.EStationId" Items="StationSelectItems" DisplayText="基站" />
+            }
+            </div>
+            <div class="form-group col-6 p-1">
+            @if (TemplateSelectItems != null)
+            {
+                <Select @bind-Value="EtagBindRel.TemplateId" Items="TemplateSelectItems" DisplayText="模板" />
+            }
+            </div>
+            <div class="form-group col-6 p-1">
+                <Select @bind-Value="EtagBindRel.EtagTypeEnum" DisplayText="类型" OnSelectedItemChanged="OnEtagTypeChanged" />
+            </div>
+            
+            <div class="form-group col-6 p-1">
+            @if (BedSelectItems != null && ( EtagBindRel.EtagTypeEnum == EtagTypeEnum.BedSide || EtagBindRel.EtagTypeEnum == EtagTypeEnum.BedTail))
+            {
+                <Select @bind-Value="EtagBindRel.BindTargetId" Items="BedSelectItems" DisplayText="床位" />
+            }
+            else if(RoomNoItems!=null && EtagBindRel.EtagTypeEnum == EtagTypeEnum.Room )
+            {
+                <Select @bind-Value="EtagBindRel.BindTargetId" Items="RoomNoItems" DisplayText="病房" />
+            }
+
+            </div>
+
+            <div class="form-group col-12 text-center p-1">
+                <Button ButtonType="@ButtonType.Submit" Icon="fa fa-fw fa-save" IsAsync="true" Text="提交表单" />
+            </div>
+
+        </div>
+    </ValidateForm>

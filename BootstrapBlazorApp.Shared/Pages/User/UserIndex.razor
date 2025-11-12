@@ -1,0 +1,39 @@
+@page "/user/index"
+
+
+<div class="form-inline pb-3">
+    <div class="row">
+        <div class="form-group col-3 col-sm-3">
+            <BootstrapInput @bind-Value="@SearchModel.RealName" TValue="string" placeholder="姓名" />
+        </div>
+        <div class="form-group col-6 col-sm-6">
+            <Button ButtonType="ButtonType.Button" Icon="fa fa-fw fa-search" Text="搜索" OnClick="@(async()=>await TableRel.OnSearch())" IsAsync="true" />
+            <Button ButtonType="ButtonType.Button" Icon="fa fa-plus-circle" Text="新增" OnClick="@(async()=>await OnAdd())" IsAsync="true" />
+        </div>
+    </div>
+</div>
+
+<AuthorizeView Context="authorizeContext">
+    <Authorized>
+        <Table TItem="SmartNurseStation.ViewModel.User.UserView" @ref="TableRel"
+               IsPagination="true" PageItemsSource="@PageItemsSource"
+               IsStriped="true" IsBordered="true"
+               ShowToolbar="false" ShowDefaultButtons="false" ShowSearch="false" IsMultipleSelect="false"
+               ShowExtendButtons="true" ExtendButtonColumnWidth="100"
+               OnQueryAsync="@OnQueryAsync">
+
+            <TableColumns>
+                <TableColumn @bind-Field="@context.RealName" />
+                <TableColumn @bind-Field="@context.RoleName" />
+                <TableColumn @bind-Field="@context.UserName" />
+                <TableColumn @bind-Field="@context.DeptmentName" />
+            </TableColumns>
+            <RowButtonTemplate>
+                <TableCellButton Size="Size.ExtraSmall" Color="Color.Warning"  IsShow="authorizeContext.User.IsInRole(nameof(SmartNurseStation.DBModel.Role.Admin))" Icon="fa fa-stop-circle-o" Text="删除" @onclick="@(async () => await OnDeleteUser(context) )" />
+            </RowButtonTemplate>
+        </Table>
+
+
+    </Authorized>
+</AuthorizeView>
+

@@ -1,0 +1,19 @@
+@using SmartNurseStation.ViewModel.BedModel
+
+<Table TItem="BedView"
+       IsPagination="true" TableSize="TableSize.Compact"
+       IsStriped="true" IsBordered="true"
+       ShowToolbar="false" ShowDefaultButtons="false" ShowSearch="false" IsMultipleSelect="false"
+       ShowExtendButtons="true" ExtendButtonColumnWidth="80"
+       OnQueryAsync="@OnQueryAsync">
+
+    <TableColumns>
+        <TableColumn @bind-Field="@context.BedNO"  Text="床位号" />
+        <TableColumn @bind-Field="@context.RoomNO"  Text="房间号" />
+    </TableColumns>
+    <RowButtonTemplate>
+        <TableCellButton Size="Size.ExtraSmall" Color="Color.Primary" Icon="fa fa-edit" Text="绑定" @onclick="@(()=>OnBindBed(context))" />
+    </RowButtonTemplate>
+</Table>
+
+

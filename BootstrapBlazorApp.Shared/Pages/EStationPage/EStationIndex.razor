@@ -1,0 +1,23 @@
+@page "/estation/index"
+<AuthorizeView Context="authorizeContext">
+    <Authorized>
+        <Table TItem="SmartNurseStation.DBModel.TagModel.EStation" @ref="TableRel"
+               IsPagination="true" PageItemsSource="@PageItemsSource"
+               IsStriped="true" IsBordered="true"
+               ShowExtendButtons="authorizeContext.User.IsInRole(nameof(SmartNurseStation.DBModel.Role.Admin))" ClickToSelect="true"
+               ShowToolbar="authorizeContext.User.IsInRole(nameof(SmartNurseStation.DBModel.Role.Admin))"
+               ShowDefaultButtons="authorizeContext.User.IsInRole(nameof(SmartNurseStation.DBModel.Role.Admin))" ShowSearch="false" IsMultipleSelect="false"
+               ShowAddButton="true" ShowEditButton="true" ShowDeleteButton="true"
+               OnAddAsync="OnAddAsync" OnDeleteAsync="OnDelete" OnSaveAsync="OnSaveAsync"
+               OnQueryAsync="OnQueryAsync">
+            <TableColumns>
+                <TableColumn @bind-Field="@context.EStationId"  IsReadonlyWhenEdit="true" />
+                <TableColumn @bind-Field="@context.StationName" />
+                <TableColumn @bind-Field="@context.Shopcode" />
+            </TableColumns>
+        </Table>
+
+    </Authorized>
+</AuthorizeView>
+
+

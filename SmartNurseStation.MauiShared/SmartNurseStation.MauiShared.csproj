@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+    <NoWarn>1701;1702;CS8618</NoWarn>
+    <Platforms>AnyCPU;x86;x64</Platforms>
+    <Configurations>Debug;Release;DemoRelease</Configurations>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <NoWarn>1701;1702;CS8618</NoWarn>
+    <Platforms>AnyCPU;x86;x64</Platforms>
+    <Configurations>Debug;Release;DemoRelease</Configurations>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x86'">
+    <NoWarn>1701;1702;CS8618</NoWarn>
+    <Platforms>AnyCPU;x86</Platforms>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <SupportedPlatform Include="browser" />
+  </ItemGroup>
+
+
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Components.Web" Version="6.0.4" />
+    <PackageReference Include="Microsoft.Extensions.Caching.Memory" Version="6.0.1" />
+    <PackageReference Include="MQTTnet" Version="3.1.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\BootstrapBlazorApp.Lib\BootstrapBlazorApp.Lib.csproj" />
+    <ProjectReference Include="..\SmartNurseStation.DBModel\SmartNurseStation.DBModel.csproj" />
+    <ProjectReference Include="..\SmartNurseStation.ViewModel\SmartNurseStation.ViewModel.csproj" />
+  </ItemGroup>
+
+</Project>

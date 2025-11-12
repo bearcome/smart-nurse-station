@@ -1,0 +1,70 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+    <NoWarn>1701;1702;CS8618;</NoWarn>
+    <Platforms>AnyCPU;x86;x64</Platforms>
+    <Configurations>Debug;Release;DemoRelease</Configurations>
+  </PropertyGroup>
+
+
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <NoWarn>1701;1702;CS8618;</NoWarn>
+    <Platforms>AnyCPU;x86;x64</Platforms>
+    <Configurations>Debug;Release;DemoRelease</Configurations>
+  </PropertyGroup>
+
+
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x86'">
+    <NoWarn>1701;1702;CS8618;</NoWarn>
+    <Platforms>AnyCPU;x86</Platforms>
+  </PropertyGroup>
+
+
+
+  <ItemGroup>
+    <Compile Remove="DataTransfer\**" />
+    <Compile Remove="Utils\**" />
+    <EmbeddedResource Remove="DataTransfer\**" />
+    <EmbeddedResource Remove="Utils\**" />
+    <None Remove="DataTransfer\**" />
+    <None Remove="Utils\**" />
+  </ItemGroup>
+
+
+
+  <ItemGroup>
+    <Compile Remove="Base\SingleStateWithGuidKeyGrain.cs" />
+    <Compile Remove="Base\SingleStateWithStringKeyGrain.cs" />
+    <Compile Remove="BedLabelStateLessGrain.cs" />
+    <Compile Remove="TagCard\BedLabelGrain.cs" />
+    <Compile Remove="TagCard\LabelGrain.cs" />
+    <Compile Remove="TagCard\LabelRefreshMsgStateLessGrain.cs" />
+    <Compile Remove="TagCard\LabelStateLessGrain.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Orleans.Analyzers" Version="3.6.2">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.Orleans.CodeGenerator.MSBuild" Version="3.6.2">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.Orleans.Core.Abstractions" Version="3.6.2" />
+    <PackageReference Include="Microsoft.Orleans.OrleansRuntime" Version="3.6.2" />
+    <PackageReference Include="NLog" Version="4.7.15" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\OrleansExtension\OrleansExtension.csproj" />
+    <ProjectReference Include="..\SmartNurseStation.DBModel\SmartNurseStation.DBModel.csproj" />
+    <ProjectReference Include="..\SmartNurseStation.DBUtility\SmartNurseStation.DBUtility.csproj" />
+    <ProjectReference Include="..\SmartNurseStation.IGrains\SmartNurseStation.IGrains.csproj" />
+  </ItemGroup>
+
+</Project>

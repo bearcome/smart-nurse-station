@@ -1,0 +1,18 @@
+
+<Table TItem="InfusionPump"
+       IsPagination="false" TableSize="TableSize.Compact"
+       IsStriped="true" IsBordered="true"
+       ShowToolbar="false" ShowDefaultButtons="false" ShowSearch="false" IsMultipleSelect="false"
+       ShowExtendButtons="true" ExtendButtonColumnWidth="80"
+       OnQueryAsync="@OnQueryAsync">
+
+    <TableColumns>
+        <TableColumn @bind-Field="@context.PumpName"  Text="别名" />
+        <TableColumn @bind-Field="@context.NetId"  Text="网络Id" />
+    </TableColumns>
+    <RowButtonTemplate>
+        <TableCellButton Size="Size.ExtraSmall" Color="Color.Primary" Icon="fa fa-edit" Text="绑定" @onclick="@(()=>OnBindPump(context))" />
+    </RowButtonTemplate>
+</Table>
+
+

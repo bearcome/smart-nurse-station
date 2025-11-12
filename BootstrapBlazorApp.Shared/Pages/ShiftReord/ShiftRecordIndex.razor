@@ -1,0 +1,39 @@
+@page "/shiftrecord/index"
+
+
+<div class="form-inline pb-3">
+    <div class="row">
+        <div class="form-group col-2">
+            <DateTimePicker @bind-Value="@SearchModel.StartTime" />
+        </div>
+        <div class="form-group col-2">
+            <DateTimePicker @bind-Value="@SearchModel.EndTime"   />
+        </div>
+        <div class="form-group col-2">
+            <Button ButtonType="ButtonType.Button" Icon="fa fa-fw fa-search" Text="搜索" OnClick="@(async()=>await TableRel.OnSearch())" IsAsync="true" />
+            <Button ButtonType="ButtonType.Button" Icon="fa fa-plus-circle" Text="新增" OnClick="@(async()=>await AddShiftRecord())" IsAsync="true" />
+                
+        </div>
+    </div>
+</div>
+
+
+<Table TItem="NursingShiftRecord" @ref="TableRel"
+       IsPagination="true" PageItemsSource="@PageItemsSource"
+       IsStriped="true" IsBordered="true"
+       ShowToolbar="false" ShowDefaultButtons="false" ShowSearch="false" IsMultipleSelect="false"
+       ShowExtendButtons="true" ExtendButtonColumnWidth="100"
+       OnQueryAsync="@OnQueryAsync">
+
+    <TableColumns>
+        <TableColumn @bind-Field="@context.UpdateTime" FormatString="yyyy-MM-dd hh:mm" />
+    </TableColumns>
+    <RowButtonTemplate>
+        <TableCellButton Size="Size.ExtraSmall" Color="Color.Success" Icon="fa fa-eye" Text="查看" OnClick="@(async () => await OnPreviewShiftRecord(context) )" />
+        <TableCellButton Size="Size.ExtraSmall" Color="Color.Warning" Icon="fa fa-stop-circle-o" Text="删除" OnClick="@(async () => await OnDeleteShiftRecord(context) )" />
+    </RowButtonTemplate>
+</Table>
+
+
+
+

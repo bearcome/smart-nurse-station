@@ -1,0 +1,27 @@
+{
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft": "Warning",
+      "Microsoft.Hosting.Lifetime": "Information"
+    }
+  },
+  "AllowedHosts": "*",
+  "LocalIpAddress": "127.0.0.1",
+  "SiloPort": 11111,
+  "GatewayPort": 30000,
+  "GlobalGrainCollectAgeMinute": 60,
+
+  "DashboardUserName": "abc",
+  "DashboardUserPwd": "123",
+  "DashboardUserPort": 8080,
+  "DashboardCounterUpdateIntervalMs": 3000,
+
+  "BatchPeriod": 10,
+  "MaxBatchSize": 200,
+
+  "ConnectionStrings": {
+    "Orleans": "server=localhost;port=3306;database=orleans;uid=root;pwd=Test123;SSL Mode=None",
+    "SmartNurseStation": "server=localhost;port=3306;database=smart_nurse_station;uid=root;pwd=Test123;SSL Mode=None"
+  }
+}

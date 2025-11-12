@@ -1,0 +1,37 @@
+@page "/infusionpump/overview"
+
+<style>
+    body  {
+        color: var( --bs-white);
+        background-color: #000415;
+    }
+    .modal-title{
+        color:black;
+    }
+    body .theme2 , body .theme3 {
+      color: var( --bs-dark);
+    }
+
+    .layout-main  {
+      background-color: #000415;
+    }
+    .theme2 .layout-main  {
+      background-color: #FFF6FB;
+    }
+    .theme3 .layout-main  {
+      background-color: #FFFFFF;
+    }
+    
+</style>
+<div class="container-fluid infusionpump">
+    <div class="row row-cols-sm-1 row-cols-md-2 row-cols-md-2 row-cols-lg-3 row-cols-xl-3 row-cols-xxl-4 row-cols-y1-4 row-cols-y2-5 row-cols-y3-6 row-cols-y4-7 row-cols-y5-8 row-cols-y6-8 row-cols-y7-9 row-cols-y8-10">
+        @if(InfusionCardList!=null)
+        {
+            @foreach (var card in InfusionCardList)
+            {
+                <InfusionPumpCard InfusionPumpCardInfo="card"></InfusionPumpCard>
+            }
+        }
+    </div>
+</div>
+

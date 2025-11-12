@@ -1,0 +1,40 @@
+@page "/group/index"
+
+<div class="row">
+    <div class="col-6">
+        <Table TItem="SmartNurseStation.DBModel.Group" @ref="TableRel"
+               IsPagination="true" PageItemsSource="@PageItemsSource"
+               IsStriped="true" IsBordered="true" ShowExtendButtons="true"
+               ShowToolbar="true" ShowDefaultButtons="true" ShowSearch="false" IsMultipleSelect="false"
+               ShowAddButton="true" ShowEditButton="true" ShowDeleteButton="true" ClickToSelect="true"
+               OnAddAsync="OnAddAsync" OnDeleteAsync="OnDelete" OnSaveAsync="OnSaveAsync"
+               OnQueryAsync="OnQueryAsync"  OnClickRowCallback="ClickGroup" >
+            <TableColumns>
+                <TableColumn @bind-Field="@context.GroupId" Visible="false" Editable="false" />
+                <TableColumn @bind-Field="@context.DepartmentId" Visible="false" Editable="false" />
+        
+                <TableColumn @bind-Field="@context.GroupName" />
+                <TableColumn @bind-Field="@context.Description" />
+            </TableColumns>
+        </Table>
+    </div>
+    
+    <div class="col-6">
+        <div class="col-12 text-center">
+            <span>床位</span>
+        </div>
+
+        <div class="col-12 pt-2">
+            @if (BedSelectItems != null)
+            {
+                <CheckboxList TValue="List<Guid>"  @bind-Value="SelectedBedItems" Items="BedSelectItems"></CheckboxList>
+            }
+        </div>
+      
+        <div class="col-12 pt-2 text-center">
+            <Button Text="确认" OnClickWithoutRender="async()=>await SaveRel()"></Button>
+        </div>
+    </div>
+     
+
+</div>

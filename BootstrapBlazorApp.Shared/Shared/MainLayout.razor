@@ -1,0 +1,51 @@
+@inherits LayoutComponentBase
+
+
+<Layout SideWidth="0" IsPage="true" ShowGotoTop="true" ShowCollapseBar="false" IsErrorHandler="true"
+        IsFullSide="@IsFullSide" IsFixedHeader="@IsFixedHeader" IsFixedFooter="@IsFixedFooter" ShowFooter="@ShowFooter"
+        UseTabSet="@UseTabSet"  AdditionalAssemblies="new[] { GetType().Assembly }" class="@Theme">
+    <Header >
+        <div class="ms-3">
+            <img class="logo" src="_content/BootstrapBlazorApp.Lib/images/logo.png" />
+        </div>
+        <span class="ms-3 fontsize1_5 d-none d-sm-block">智慧护士站</span>
+        <NavMenu></NavMenu>
+        <FullScreenButton  ButtonIcon="fa fa-arrows-alt h3 " class="fullscreen m-0 py-0"></FullScreenButton>
+        <div class="layout-drawer me-0" @onclick="@(e => IsOpen = !IsOpen)"><i class="fa fa-gear h3 my-0 px-1"></i></div>
+        <div class="d-flex flex-column ps-4 text-center">
+            <TimeComponent></TimeComponent>
+        </div>
+    </Header>
+    <Main>
+        <CascadingValue Value="this" IsFixed="true">
+            @Body
+        </CascadingValue>
+    </Main>
+</Layout>
+
+<Drawer Placement="Placement.Right" @bind-IsOpen="@IsOpen" IsBackdrop="true">
+    <div class="layout-drawer-body">
+        <LoginDisplay></LoginDisplay>
+        <div class="btn btn-info w-100 text-white" @onclick="@(e => IsOpen = false)">点击关闭</div>
+
+        <div class="page-layout-demo-option">
+            <p>选择主题配色</p>
+            <div class="row">
+                <div class="col-12 pb-2">
+                    <span class="color theme1-color w-100 p-3" @onclick="@(async e => {Theme = "theme1";await WriteLocalTheme(); })"></span>
+                </div>
+                <div class="col-12 pb-2">
+                    <span class="color theme2-color w-100 p-3" @onclick="@(async e => {Theme = "theme2";await WriteLocalTheme();})"></span>
+                </div>
+                <div class="col-12 pb-2">
+                    <span class="color theme3-color w-100 p-3" @onclick="@(async e => {Theme = "theme3";await WriteLocalTheme();})"></span>
+                </div>
+                        
+            </div>
+        </div>
+    </div>
+</Drawer>
+
+   
+
+

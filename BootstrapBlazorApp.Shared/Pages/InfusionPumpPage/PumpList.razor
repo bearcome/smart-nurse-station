@@ -1,0 +1,40 @@
+@page "/pump/index"
+
+<div class="form-inline pb-3">
+    <div class="row">
+        <div class="form-group col-6 col-sm-6">
+            <Button ButtonType="ButtonType.Button" Icon="fa fa-fw fa-search" Text="搜索" OnClick="@(async()=>await TableRel.OnSearch())" IsAsync="true" />
+            <AuthorizeView Context="authorizeContext" Roles="@nameof(SmartNurseStation.DBModel.Role.Admin)">
+                <Authorized>
+                    <Button ButtonType="ButtonType.Button" Icon="fa fa-plus-circle" Text="新增" OnClick="@(async()=>await OnAddPump())" IsAsync="true" />
+                </Authorized>
+            </AuthorizeView>
+        </div>
+    </div>
+</div>
+<AuthorizeView Context="authorizeContext">
+    <Authorized>
+
+        <Table TItem="PumpView" @ref="TableRel"
+                IsPagination="false" PageItemsSource="@PageItemsSource"
+                IsStriped="true" IsBordered="true"
+                ShowToolbar="false" ShowDefaultButtons="false" ShowSearch="false" IsMultipleSelect="false"
+                ShowExtendButtons="true" ExtendButtonColumnWidth="100"
+                OnQueryAsync="@OnQueryAsync">
+
+            <TableColumns>
+                <TableColumn @bind-Field="@context.PumpName" />
+                <TableColumn @bind-Field="@context.NetId" />
+                <TableColumn @bind-Field="@context.BedNo" />
+                <TableColumn @bind-Field="@context.DepartmentName" />
+            </TableColumns>
+            <RowButtonTemplate>
+                <TableCellButton Size="Size.ExtraSmall" Color="Color.Info" IsShow="authorizeContext.User.IsInRole(nameof(SmartNurseStation.DBModel.Role.Admin))" Icon="fa fa-stop-circle-o" Text="绑定默认床位" @onclick="@(async () => await OnBindBed(context) )" />
+                <TableCellPopconfirmButton Size="Size.ExtraSmall" IsShow="authorizeContext.User.IsInRole(nameof(SmartNurseStation.DBModel.Role.Admin))" Color="Color.Warning" Icon="fa fa-stop-circle-o" Text="删除" OnConfirm="@(async () => await OnDeletePump(context) )" />
+            </RowButtonTemplate>
+        </Table>
+    </Authorized>
+</AuthorizeView>
+
+
+

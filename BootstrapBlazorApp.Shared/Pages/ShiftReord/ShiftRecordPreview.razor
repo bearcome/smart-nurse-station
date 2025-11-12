@@ -1,0 +1,17 @@
+
+
+<div class="row">
+    @if (NursingShiftRecord != null)
+    {
+        <div class="form-group col-12 col-sm-12">
+            <DateTimePicker TValue="DateTime" ViewModel="DatePickerViewModel.DateTime" Value="@NursingShiftRecord.UpdateTime" IsDisabled="true" DisplayText="记录时间" />
+        </div>
+        <div class="form-group col-12 col-sm-12 py-3">
+            <Textarea Value="@NursingShiftRecord.TextContent" IsDisabled="true" rows="8"/>
+        </div>
+        <div class="form-group col-12 col-sm-12 py-3">
+            <img src="@NursingShiftRecord.Base64Content" class="w-100 border border-primary"/>
+        </div>
+    }
+    
+</div>

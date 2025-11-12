@@ -1,0 +1,19 @@
+
+<div class="form-inline">
+    <div class="row">
+        <div class="form-group col-4 p-3">
+            <BootstrapInput @bind-Value="@NoticeModel.NoticeTitle" IsDisabled="true" DisplayText="标题" />
+        </div>
+
+         <div class="form-group col-4  p-3">
+            <BootstrapInput @bind-Value="@NoticeModel.NoticePublisher" IsDisabled="true" DisplayText="发布人" />
+        </div>
+         <div class="form-group col-4 p-3">
+            <DateTimePicker TValue="DateTime" @bind-Value="@NoticeModel.PubTime" IsDisabled="true" DisplayText="发布时间" />
+        </div>
+        <div class="form-group col-12 p-3">
+            <Textarea @bind-Value="NoticeModel.Content" rows="8"  IsDisabled="true" DisplayText="内容" ></Textarea>
+        </div>
+
+    </div>
+</div>

@@ -1,0 +1,19 @@
+@page "/etag/index"
+<AuthorizeView Context="authorizeContext">
+    <Authorized>
+        <Table TItem="SmartNurseStation.DBModel.TagModel.Etag" @ref="TableRel"
+            IsPagination="true" PageItemsSource="@PageItemsSource"
+            IsStriped="true" IsBordered="true" ShowExtendButtons="authorizeContext.User.IsInRole(nameof(SmartNurseStation.DBModel.Role.Admin))"
+            ShowToolbar="authorizeContext.User.IsInRole(nameof(SmartNurseStation.DBModel.Role.Admin))"
+            ShowDefaultButtons="authorizeContext.User.IsInRole(nameof(SmartNurseStation.DBModel.Role.Admin))" ShowSearch="false" IsMultipleSelect="false"
+            ShowAddButton="true" ShowEditButton="true" ShowDeleteButton="true" ClickToSelect="true"
+            OnAddAsync="OnAddAsync" OnDeleteAsync="OnDelete" OnSaveAsync="OnSaveAsync"
+            OnQueryAsync="OnQueryAsync">
+            <TableColumns>
+                <TableColumn @bind-Field="@context.ETagId"  IsReadonlyWhenEdit="true" />
+                <TableColumn @bind-Field="@context.ETagName" />
+                <TableColumn @bind-Field="@context.ETagModle" />
+            </TableColumns>
+        </Table>
+    </Authorized>
+</AuthorizeView>

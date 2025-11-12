@@ -1,0 +1,279 @@
+@page "/info/overview"
+
+<style>
+    body .theme1 {
+      color: var( --bs-white);
+    }
+    .theme1 .layout-main  {
+      background-color: #000415;
+    }
+
+</style>
+
+
+<div class="info-overview d-flex flex-column" >
+    <div class="d-flex" style="height:230px;">
+        <div class="pcount">
+            <div class="fw-bold text-center pcount-num">
+                <PatientNumberComponent></PatientNumberComponent>
+            </div>
+            <div class="text-center text-white h4">病人总数</div>
+        </div>
+         
+        <div style="flex:1;" class="card msg mx-2">
+            <div class="card-body justify-content-between flex-column d-flex h5">
+                <p class="h4"><i class="p-1 fa fa-commenting"></i>要事留言 <Button ButtonType="ButtonType.Button" Icon="fa fa-plus"  Color="Color.Info" ButtonStyle="ButtonStyle.Round" Size="Size.ExtraSmall" OnClick="async()=>await AddShiftRecord()"></Button></p>
+                @if (ShiftRecordList != null)
+                {
+                    @foreach (var item in ShiftRecordList)
+                    {
+                        <p class="note-info" @key="item" @onclick="async()=>await ShowRecord(item)" @onclick:stopPropagation><span>@($"{ShiftRecordList.IndexOf(item)+1:00}")</span> @($"交班记录\t{item.UpdateTime.ToString(Constants.DateTimeFormatNoSecond)}")</p>
+                    }
+                }
+            </div>
+        </div>
+        <div style="flex:3;"  class="card nurse-bed card mx-2 flex-row">
+            <div class="card-body justify-content-between  row h5">
+                <div class="col-12 h4 nurse-bed-head"><span class="px-1 d-flex">
+                    护士分管床位
+                    <Button ButtonType="ButtonType.Button" Icon="fa fa-edit" style="height:23px;"  Color="Color.Info" class="ms-3" ButtonStyle="ButtonStyle.Round" Size="Size.ExtraSmall" OnClick="async()=>await EditNurseDuty()"></Button>
+                </span>
+                </div>
+                @if (DutyViewList != null && DutyViewList.Any())
+                {
+                    foreach (var nurser in DutyViewList)
+                    {
+                        <div class="col-6 duty justify-content-between align-items-center  d-flex">
+                            <span>@nurser.NurseName</span>
+                            @if (nurser.BedList != null && nurser.BedList.Any())
+                            {
+                                foreach (var bed in nurser.BedList)
+                                {
+                                    <span>@($"{bed.Name}床")</span>
+                                }
+                            }
+                        </div>
+                    }
+                }   
+            </div>
+            
+            
+            
+        </div>
+    </div>
+    <div class="overview-body d-flex flex-fill h5" style="min-height:calc(100vh - 300px);">
+
+        <div class="flex-fill d-flex flex-column">
+            <div class="row align-items-center flex-fill">
+                <span class="col-2">今日入院</span>
+                <div  class="col-10 bed">
+                    <span>01床</span> <span>02床</span> <span>03床</span><span>04床</span><span>05床</span><span>06床</span>
+                </div>
+            </div>
+            <div class="divider-x"></div>
+            <div class="row align-items-center flex-fill">
+                <span class="col-2">今日手术</span>
+                <div  class="col-10 bed">
+                    <span>01床</span> <span>02床</span> <span>03床</span><span>04床</span><span>05床</span><span>06床</span>
+                </div>
+            </div>
+            <div class="divider-x"></div>
+            <div class="row align-items-center flex-fill">
+                <span class="col-2">明日手术</span>
+                <div  class="col-10 bed">
+                    <span>01床</span> <span>02床</span> <span>03床</span><span>04床</span><span>05床</span><span>06床</span>
+                </div>
+            </div>
+            <div class="divider-x"></div>
+            <div class="row align-items-center flex-fill">
+                <span class="col-2">危重病人</span>
+                <div  class="col-10 bed">
+                    <span>01床</span> <span>02床</span> <span>03床</span><span>04床</span><span>05床</span><span>06床</span>
+                </div>
+            </div>
+            <div class="divider-x"></div>
+            <div class="row align-items-center flex-fill">
+                <span class="col-2">雾化吸入</span>
+                <div  class="col-10 bed">
+                    <span>01床</span> <span>02床</span> <span>03床</span><span>04床</span><span>05床</span><span>06床</span>
+                </div>
+            </div>
+            <div class="divider-x"></div>
+            <div class="row align-items-center flex-fill">
+                <span class="col-2">特殊泵药</span>
+                <div  class="col-10 bed">
+                    <span>01床</span> <span>02床</span> <span>03床</span><span>04床</span><span>05床</span><span>06床</span>
+                </div>
+            </div>
+            <div class="divider-x"></div>
+            <div class="row align-items-center flex-fill">
+                <span class="col-2">洗肠</span>
+                <div  class="col-10 bed">
+                    <span>01床</span> <span>02床</span> <span>03床</span><span>04床</span><span>05床</span><span>06床</span>
+                </div>
+            </div>
+            <div class="divider-x"></div>
+            <div class="row align-items-center flex-fill">
+                <span class="col-2">记24h尿量</span>
+                <div  class="col-10 bed">
+                    <span>01床</span> <span>02床</span> <span>03床</span><span>04床</span><span>05床</span><span>06床</span>
+                </div>
+            </div>
+            <div class="divider-x"></div>
+            <div class="row align-items-center flex-fill">
+                <span class="col-2">记24h出入量</span>
+                <div  class="col-10 bed">
+                    <span>01床</span> <span>02床</span> <span>03床</span><span>04床</span><span>05床</span><span>06床</span>
+                </div>
+            </div>
+            <div class="divider-x"></div>
+            <div class="row align-items-center flex-fill">
+                <span class="col-2">留置导尿</span>
+                <div  class="col-10 bed">
+                    <span>01床</span> <span>02床</span> <span>03床</span><span>04床</span><span>05床</span><span>06床</span>
+                </div>
+            </div>
+            <div class="divider-x"></div>
+            <div class="row align-items-center flex-fill">
+                <span class="col-2">肠胃减压</span>
+                <div  class="col-10 bed">
+                    <span>01床</span> <span>02床</span> <span>03床</span><span>04床</span><span>05床</span><span>06床</span>
+                </div>
+            </div>
+            
+                
+        </div>
+        <div class="divider-y mx-2"></div>
+        <div class="flex-fill d-flex flex-column">
+            <div class="row align-items-center flex-fill">
+                <span class="col-2">引流管</span>
+                <div  class="col-10 bed">
+                    <span>01床</span> <span>02床</span> <span>03床</span><span>04床</span><span>05床</span><span>06床</span>
+                </div>
+            </div>
+            <div class="divider-x"></div>
+            <div class="row align-items-center flex-fill">
+                <span class="col-2">CVP Bid</span>
+                <div  class="col-10 bed">
+                    <span>01床</span> <span>02床</span> <span>03床</span><span>04床</span><span>05床</span><span>06床</span>
+                </div>
+            </div>
+            <div class="divider-x"></div>
+            <div class="row align-items-center flex-fill">
+                <span class="col-2">CVP Tid</span>
+                <div  class="col-10 bed">
+                    <span>01床</span> <span>02床</span> <span>03床</span><span>04床</span><span>05床</span><span>06床</span>
+                </div>
+            </div>
+            <div class="divider-x"></div>
+            <div class="row align-items-center flex-fill">
+                <span class="col-2">血压Qid</span>
+                <div  class="col-10 bed">
+                    <span>01床</span> <span>02床</span> <span>03床</span><span>04床</span><span>05床</span><span>06床</span>
+                </div>
+            </div>
+            <div class="divider-x"></div>
+            <div class="row align-items-center flex-fill">
+                <span class="col-2">血压Bid</span>
+                <div  class="col-10 bed">
+                    <span>01床</span> <span>02床</span> <span>03床</span><span>04床</span><span>05床</span><span>06床</span>
+                </div>
+            </div>
+            <div class="divider-x"></div>
+            <div class="row align-items-center flex-fill">
+                <span class="col-2">血压Tid</span>
+                <div  class="col-10 bed">
+                    <span>01床</span> <span>02床</span> <span>03床</span><span>04床</span><span>05床</span><span>06床</span>
+                </div>
+            </div>
+            <div class="divider-x"></div>
+            <div class="row align-items-center flex-fill">
+                <span class="col-2">血压Q1h</span>
+                <div  class="col-10 bed">
+                    <span>01床</span> <span>02床</span> <span>03床</span><span>04床</span><span>05床</span><span>06床</span>
+                </div>
+            </div>
+            <div class="divider-x"></div>
+            <div class="row align-items-center flex-fill">
+                <span class="col-2">血压Q2h</span>
+                <div  class="col-10 bed">
+                    <span>01床</span> <span>02床</span> <span>03床</span><span>04床</span><span>05床</span><span>06床</span>
+                </div>
+            </div>
+            <div class="divider-x"></div>
+            <div class="row align-items-center flex-fill">
+                <span class="col-2">血压Q4h</span>
+                <div  class="col-10 bed">
+                    <span>01床</span> <span>02床</span> <span>03床</span><span>04床</span><span>05床</span><span>06床</span>
+                </div>
+            </div>
+            <div class="divider-x"></div>
+            <div class="row align-items-center flex-fill">
+                <span class="col-2">血压Q6h</span>
+                <div  class="col-10 bed">
+                    <span>01床</span> <span>02床</span> <span>03床</span><span>04床</span><span>05床</span><span>06床</span>
+                </div>
+            </div>
+            <div class="divider-x"></div>
+            <div class="row align-items-center flex-fill">
+                <span class="col-2">血压Q8h</span>
+                <div  class="col-10 bed">
+                    <span>01床</span> <span>02床</span> <span>03床</span><span>04床</span><span>05床</span><span>06床</span>
+                </div>
+            </div>
+        </div>
+        <div class="divider-y  mx-2"></div>
+        <div class="flex-fill d-flex flex-column">
+            <div class="row align-items-center flex-fill">
+                <span class="col-2">睡前血糖</span>
+                <div  class="col-10 bed">
+                    <span>01床</span> <span>02床</span> <span>03床</span><span>04床</span><span>05床</span><span>06床</span>
+                </div>
+            </div>
+            <div class="divider-x"></div>
+            <div class="row align-items-center flex-fill">
+                <span class="col-2">3AM血糖</span>
+                <div  class="col-10 bed">
+                    <span>01床</span> <span>02床</span> <span>03床</span><span>04床</span><span>05床</span><span>06床</span>
+                </div>
+            </div>
+            <div class="divider-x"></div>
+            <div class="row align-items-center flex-fill">
+                <span class="col-2">血糖Q4h</span>
+                <div  class="col-10 bed">
+                    <span>01床</span> <span>02床</span> <span>03床</span><span>04床</span><span>05床</span><span>06床</span>
+                </div>
+            </div>
+            <div class="divider-x"></div>
+            <div class="row align-items-center flex-fill">
+                <span class="col-2">血糖Q6h</span>
+                <div  class="col-10 bed">
+                    <span>01床</span> <span>02床</span> <span>03床</span><span>04床</span><span>05床</span><span>06床</span>
+                </div>
+            </div>
+            <div class="divider-x"></div>
+            <div class="row align-items-center flex-fill">
+                <span class="col-2">空腹+三餐后2h</span>
+                <div  class="col-10 bed">
+                    <span>01床</span> <span>02床</span> <span>03床</span><span>04床</span><span>05床</span><span>06床</span>
+                </div>
+            </div>
+            <div class="divider-x"></div>
+            <div class="row align-items-center flex-fill">
+                <span class="col-2">血糖其他</span>
+                <div  class="col-10 bed">
+                    <span>01床</span> <span>02床</span> <span>03床</span><span>04床</span><span>05床</span><span>06床</span>
+                </div>
+            </div>
+            <div class="divider-x"></div>
+            <div class="row align-items-center flex-fill">
+                <span class="col-2">CVC</span>
+                <div  class="col-10 bed">
+                    <span>01床</span> <span>02床</span> <span>03床</span><span>04床</span><span>05床</span><span>06床</span>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+</div>
+

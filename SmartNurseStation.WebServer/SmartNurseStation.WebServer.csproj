@@ -1,0 +1,127 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <GenerateDocumentationFile>True</GenerateDocumentationFile>
+    <Platforms>AnyCPU;x86;x64</Platforms>
+    <PlatformTarget>x86</PlatformTarget>
+    <Configurations>Debug;Release;DemoRelease</Configurations>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <ServerGarbageCollection>true</ServerGarbageCollection>
+    <ConcurrentGarbageCollection>true</ConcurrentGarbageCollection>
+    <RunAnalyzersDuringBuild>false</RunAnalyzersDuringBuild>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+    <DocumentationFile>SmartNurseStation.WebServer.xml</DocumentationFile>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <DocumentationFile>SmartNurseStation.WebServer.xml</DocumentationFile>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x86'">
+    <DocumentationFile>SmartNurseStation.WebServer.xml</DocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="bin\**" />
+    <Compile Remove="Services\Cat\**" />
+    <Compile Remove="Services\Message\**" />
+    <Compile Remove="wwwroot\apk\**" />
+    <Compile Remove="wwwroot\audioCaches\**" />
+    <Content Remove="bin\**" />
+    <Content Remove="Services\Cat\**" />
+    <Content Remove="Services\Message\**" />
+    <Content Remove="wwwroot\apk\**" />
+    <Content Remove="wwwroot\audioCaches\**" />
+    <EmbeddedResource Remove="bin\**" />
+    <EmbeddedResource Remove="Services\Cat\**" />
+    <EmbeddedResource Remove="Services\Message\**" />
+    <EmbeddedResource Remove="wwwroot\apk\**" />
+    <EmbeddedResource Remove="wwwroot\audioCaches\**" />
+    <None Remove="bin\**" />
+    <None Remove="Services\Cat\**" />
+    <None Remove="Services\Message\**" />
+    <None Remove="wwwroot\apk\**" />
+    <None Remove="wwwroot\audioCaches\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Remove="ApiControllers\ApiBaseController.cs" />
+    <Compile Remove="ApiControllers\AudioController.cs" />
+    <Compile Remove="ApiControllers\LabelController.cs" />
+    <Compile Remove="ApiControllers\LabelTemplateController.cs" />
+    <Compile Remove="Mqtt\LabelMessageReceivedHandler.cs" />
+    <Compile Remove="Mqtt\LabelMqttClient.cs" />
+    <Compile Remove="Services\InfusionPumpSerialPort.cs" />
+    <Compile Remove="Services\InfusionPumpStickyBagService.cs" />
+    <Compile Remove="Services\MessageCenter.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="BootstrapBlazor.Middleware" Version="1.0.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="6.0.4" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Server" Version="6.0.4" />
+    <PackageReference Include="Microsoft.Extensions.Hosting.WindowsServices" Version="6.0.0" />
+    <PackageReference Include="Microsoft.IdentityModel.Tokens" Version="6.17.0" />
+    <PackageReference Include="Microsoft.Orleans.Client" Version="3.6.2" />
+    <PackageReference Include="Microsoft.Orleans.Core" Version="3.6.2" />
+    <PackageReference Include="Microsoft.Orleans.OrleansRuntime" Version="3.6.2" />
+    <PackageReference Include="Microsoft.Orleans.Runtime.Abstractions" Version="3.6.2" />
+    <PackageReference Include="Microsoft.Orleans.Clustering.AdoNet" Version="3.6.2" />
+    <PackageReference Include="MQTTnet" Version="3.1.2" />
+    <PackageReference Include="MQTTnet.AspNetCore" Version="3.1.2" />
+    <PackageReference Include="NLog" Version="4.7.15" />
+    <PackageReference Include="NLog.Extensions.Logging" Version="1.7.4" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.3.1" />
+    <PackageReference Include="System.Drawing.Common" Version="6.0.0" />
+    <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="6.17.0" />
+    <PackageReference Include="System.Speech" Version="6.0.0" />
+    <PackageReference Include="eTag.SDK.Core" Version="2.8.0" />
+    <PackageReference Include="log4net" Version="2.0.14" />
+    <PackageReference Include="System.Text.Encoding.CodePages" Version="6.0.0" />
+    <PackageReference Include="ZXing.Net" Version="0.16.8" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Remove="appsettings.Development.json" />
+    <Content Remove="appsettings.json" />
+    <Content Remove="nlog.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Remove="SmartNurseStation.WebServer.xml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="appsettings.Development.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="appsettings.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="nlog.config">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="Views\Account\Login.cshtml" />
+    <None Include="wwwroot\libs\font-awesome\fonts\fontawesome-webfont.svg" />
+    <None Include="wwwroot\libs\font-awesome\fonts\fontawesome-webfont.woff2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\OrleansExtension\OrleansExtension.csproj" />
+    <ProjectReference Include="..\SmartNurseStation.DBUtility\SmartNurseStation.DBUtility.csproj" />
+    <ProjectReference Include="..\SmartNurseStation.Grains\SmartNurseStation.Grains.csproj" />
+    <ProjectReference Include="..\BootstrapBlazorApp.Shared\BootstrapBlazorApp.Shared.csproj" />
+    <ProjectReference Include="..\BootstrapBlazorApp.WebAssembly\BootstrapBlazorApp.WebAssembly.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="mycert.pfx">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+  <ProjectExtensions><VisualStudio><UserProperties appsettings_1json__JsonSchema="" properties_4launchsettings_1json__JsonSchema="" /></VisualStudio></ProjectExtensions>
+
+</Project>

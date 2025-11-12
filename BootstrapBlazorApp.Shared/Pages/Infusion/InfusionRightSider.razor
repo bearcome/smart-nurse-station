@@ -1,0 +1,69 @@
+
+<div class="position-fixed">
+    <div class="card  border-danger ml-2  mt-2">
+        <div class="card-header h5">
+            <img src="_content/BootstrapBlazorApp.Lib/images/infusion-warn.png" style="height:1.5rem" />
+            <span>输液预警</span>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                @if (WarningInfoList != null)
+                {
+                    @foreach (var warning in WarningInfoList.Where(o => o.WarningScheme.Title == WarningScheme.InfusionScheme.Title))
+                    {
+                        <div  class="col-3 p-1">
+                            <Button  Text="@string.Format("{0}床",warning.BedNo)" style="background-color:FF3E3E;" OnClickWithoutRender="async()=>await StopInfusionWarning(warning)" IsAsync="true"></Button>
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="card  ml-2  mt-2" style="border-color:#FF7E00;">
+        <div class="card-header h5">
+            <img src="_content/BootstrapBlazorApp.Lib/images/phone.png" style="height:1.5rem" />
+            <span>
+                未接呼叫
+            </span>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                @if (WarningInfoList != null)
+                {
+                    @foreach (var warning in WarningInfoList.Where(o => o.WarningScheme.Title == WarningScheme.CallScheme.Title))
+                    {
+                        <div  class="col-3 p-1">
+                            <Button Text="@string.Format("{0}床",warning.BedNo)" style="background:#FF7E00;" OnClickWithoutRender="async()=>await StopCallingWarning(warning)" IsAsync="true"></Button>
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+    </div>
+
+   <div class="card note-card border-primary ml-2  mt-2">
+        <div class="card-header h5">
+            <span>
+                <i class="fa fa-envelope" aria-hidden="true"></i>
+                通知公告
+            </span>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                @if (NoticeList != null)
+                {
+                    foreach (var notice in NoticeList)
+                    {
+                        <div class="col-12 p-1" @key="notice" @onclick="async()=>await OnPreviewNotice(notice)" ><span class="note-icon"></span> @notice.NoticeTitle</div>
+                    }
+                }
+                
+               @*<div class="col-12 p-1"><span class="note-icon"></span> 全体医护人员注意公告</div>
+               <div class="col-12 p-1"><span class="note-icon"></span> 全体医护人员注意公告</div>
+               <div class="col-12 p-1"><span class="note-icon"></span> 全体医护人员注意公告</div>
+               <div class="col-12 p-1"><span class="note-icon"></span> 全体医护人员注意公告</div>*@
+            </div>
+        </div>
+    </div>
+</div>

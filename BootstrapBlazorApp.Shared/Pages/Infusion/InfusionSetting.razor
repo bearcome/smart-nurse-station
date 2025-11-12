@@ -1,0 +1,62 @@
+@page "/infusion/setting"
+
+<GroupBox Title="塑料袋" style="margin-top: 1.5rem; width: 50%;">
+    <ValidateForm class="form-inline" OnValidSubmit="UpdateBottle" Model="Bottle1">
+        <div class="row">
+
+            <div class="form-group col-12 col-sm-12">
+                <BootstrapInputNumber @bind-Value="@Bottle1.Weight" DisplayText="重量（g）" />
+            </div>
+            <div class="form-group col-12 text-center">
+                <Button ButtonType="@ButtonType.Submit" Icon="fa fa-fw fa-save" IsAsync="true" Text="提交" />
+            </div>
+
+        </div>
+    </ValidateForm>
+</GroupBox>
+<GroupBox Title="塑料瓶" style="margin-top: 1.5rem; width: 50%;">
+    <ValidateForm class="form-inline" OnValidSubmit="UpdateBottle" Model="Bottle2">
+
+
+        <div class="form-group col-12 col-sm-12">
+            <BootstrapInputNumber @bind-Value="@Bottle2.Weight" DisplayText="重量（g）" />
+        </div>
+        <div class="form-group col-12 text-center">
+            <Button ButtonType="@ButtonType.Submit" Icon="fa fa-fw fa-save" IsAsync="true" Text="提交" />
+        </div>
+
+
+    </ValidateForm>
+</GroupBox>
+
+<GroupBox Title="玻璃瓶" style="margin-top: 1.5rem; width: 50%;">
+    <ValidateForm class="form-inline" OnValidSubmit="UpdateBottle" Model="Bottle3">
+        <div class="row">
+
+            <div class="form-group col-12 col-sm-12">
+                <BootstrapInputNumber @bind-Value="@Bottle3.Weight" DisplayText="重量（g）" />
+            </div>
+            <div class="form-group col-12 text-center">
+                <Button ButtonType="@ButtonType.Submit" Icon="fa fa-fw fa-save" IsAsync="true" Text="提交" />
+            </div>
+
+        </div>
+    </ValidateForm>
+</GroupBox>
+
+
+<GroupBox Title="预警阈值" style="margin-top: 1.5rem; width: 50%;">
+    <ValidateForm class="form-inline" OnValidSubmit="UpdateThreshold" Model="WeightThreshold">
+        <div class="row">
+            <div class="form-group col-12 col-sm-12">
+                <BootstrapInputNumber @bind-Value="WeightThreshold" DisplayText="预警阈值" />
+            </div>
+
+
+            <div class="form-group col-12 text-center">
+                <Button ButtonType="@ButtonType.Submit" Icon="fa fa-fw fa-save" IsAsync="true" Text="提交" />
+            </div>
+
+        </div>
+    </ValidateForm>
+</GroupBox>

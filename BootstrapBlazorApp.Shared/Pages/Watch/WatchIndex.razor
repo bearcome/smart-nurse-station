@@ -1,0 +1,35 @@
+@page "/watch/index"
+
+<AuthorizeView Context="authorizeContext">
+    <Authorized>
+         <Table TItem="SmartNurseStation.DBModel.CatWatch" @ref="TableRel"
+            IsPagination="false" PageItemsSource="@PageItemsSource"
+            IsStriped="true" IsBordered="true" EditDialogSize="Size.Medium" EditDialogItemsPerRow="1"
+            ShowToolbar="authorizeContext.User.IsInRole(nameof(SmartNurseStation.DBModel.Role.Admin))" ShowDefaultButtons="authorizeContext.User.IsInRole(nameof(SmartNurseStation.DBModel.Role.Admin))"
+            ShowSearch="false" IsMultipleSelect="false"
+            OnAddAsync="OnAddWatch" OnSaveAsync="OnSaveWatch" OnDeleteAsync="OnDeleteWatch"
+            ShowExtendButtons="authorizeContext.User.IsInRole(nameof(SmartNurseStation.DBModel.Role.Admin))" ExtendButtonColumnWidth="100"
+            OnQueryAsync="@OnQueryAsync">
+
+            <TableColumns>
+                <TableColumn @bind-Field="@context.CatWatchId" IsReadonlyWhenEdit="true" />
+                <TableColumn @bind-Field="@context.WatchAlias" />
+                <TableColumn @bind-Field="@context.DepartmentId" Lookup="DeptSelectedItems" >
+                    <EditTemplate Context="value">
+                        <div class="col-12">
+                            <Select Items="DeptSelectedItems"  Model="value" @bind-Value="value!.DepartmentId" />
+                        </div>
+                    </EditTemplate>
+                </TableColumn>
+                <TableColumn @bind-Field="@context.GroupId" Lookup="GroupSelectedItems" >
+                    <EditTemplate Context="value">
+                        <div class="col-12">
+                            <Select Items="GroupSelectedItems"  Model="value" @bind-Value="value!.GroupId" />
+                        </div>
+                    </EditTemplate>
+                </TableColumn>
+            </TableColumns>
+        </Table>
+    </Authorized>
+</AuthorizeView>
+

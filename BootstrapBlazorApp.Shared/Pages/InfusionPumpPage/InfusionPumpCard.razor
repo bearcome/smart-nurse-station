@@ -1,0 +1,75 @@
+
+<div class="px-1">
+    <div class="card ml-2 mt-2" @ondblclick="async ()=> await ShowConfigForm()"  @ondblclick:stopPropagation>
+        <div class="card-header h4 justify-content-between d-flex @CardHeadColorClass">
+            <span>
+                @InfusionPumpCardInfo.PatientCard.PatientName.ToPrivacyString()
+                @if (InfusionPumpCardInfo.PatientCard.Gender == SmartNurseStation.Common.EnumModel.GenderEnum.Male)
+                {
+                    <i class="fa fa-mars"></i>
+                }
+                else
+                {
+                    <i class="fa fa-venus"></i>
+                }
+            </span>
+            <span>
+                @(InfusionPumpCardInfo.PatientCard.BedNO)床
+            </span>
+            <span>
+                <img src="@PumpStatusImg" />
+            </span>
+        </div>
+        <div class="card-body py-3 d-flex position-relative" >
+            <div class="flex-fill d-flex flex-column justify-content-around">
+                <div>预置：@(InfusionPumpCardInfo.InfusionPumpStatus.Preset)ml</div>
+                <div>累计：@(InfusionPumpCardInfo.InfusionPumpStatus.Cumulative)ml</div>
+                <div>剩余：@(InfusionPumpCardInfo.InfusionPumpStatus.Preset -InfusionPumpCardInfo.InfusionPumpStatus.Cumulative )ml</div>
+            </div>
+            <div style="@BottleBgStyle">
+                <div class="bottle text-dark d-flex flex-column justify-content-center align-items-center">
+                    <div class="h3">@WaterPercent</div>
+                    <hr class="my-1" />
+                    <div><i class="fa fa-clock-o" aria-hidden="true"></i> <span>@TimeLeft()</span></div>
+                </div>
+            </div>
+            <div class="flex-fill ps-3 d-flex flex-column justify-content-center">
+                <div class="pb-2">
+                    @if (InfusionPumpCardInfo.InfusionPumpStatus.RunMode == RunModeEnum.Drop)
+                    {
+                        <span style="font-size:50px;line-height:50px;">@InfusionPumpCardInfo.InfusionPumpStatus.DropVelocity</span>
+                        <span style="font-size:10px">d/min</span>
+                    }
+                    else if(InfusionPumpCardInfo.InfusionPumpStatus.RunMode == RunModeEnum.Flow)
+                    {
+                        <span style="font-size:50px;line-height:50px;">@InfusionPumpCardInfo.InfusionPumpStatus.FlowVelocity</span>
+                        <span style="font-size:10px;">ml/h</span> 
+                    }
+                </div>
+                <div class="d-flex justify-content-between">
+                    <span>
+                        <img src="@RunModeSrc" />
+                    </span>
+                    <span>
+                        <img src="@HeatSrc" />
+                    </span>
+                    <span>
+                        <img src="@PowerSrc" />
+                    </span>
+                </div>
+            </div>
+            @if (InfusionPumpCardInfo.InfusionPumpStatus.AlarmStatus.IsAlarm())
+            {
+                <div class="cover position-absolute top-50 start-50 translate-middle">
+                    <span>@InfusionPumpCardInfo.InfusionPumpStatus.AlarmStatus.ToDisplayName()</span>
+                </div>
+            }
+           
+        </div>
+        
+       
+    </div>
+</div>
+
+
+

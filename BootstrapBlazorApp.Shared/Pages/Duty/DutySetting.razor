@@ -1,0 +1,25 @@
+
+<div class="row">
+    <div class="col-4">
+        <Table TItem="SmartNurseStation.ViewModel.Duty.DutyView" @ref="TableRel"
+           IsPagination="false" PageItemsSource="PageItemsSource" 
+           IsStriped="true" IsBordered="true"
+           ShowToolbar="false" ShowDefaultButtons="false" ShowSearch="false" IsMultipleSelect="false"
+           ClickToSelect="true"  SelectedRowsChanged="SelectChanged"
+           OnQueryAsync="@OnQueryAsync" >
+                <TableColumns>
+                    <TableColumn Align="Alignment.Center" @bind-Field="@context.NurseName" />
+                </TableColumns>
+        </Table>
+
+    </div>
+    <div class="col-8">
+        @if (CheckBoxSelectItems != null && CheckBoxSelectItems.Any())
+        {
+            <CheckboxList TValue="IEnumerable<Guid>" @bind-Value="BedListOfCurrentNurse" Items="CheckBoxSelectItems" ></CheckboxList>
+        }
+        <div class="col-12 pt-1 text-center">
+            <Button ButtonType="ButtonType.Button" OnClickWithoutRender="SaveNurseDuty" Text="保存"></Button>
+        </div>
+    </div>
+</div>

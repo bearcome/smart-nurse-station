@@ -1,0 +1,63 @@
+@page "/patient/overview"
+
+<style>
+    body  {
+      color: var( --bs-white);
+    }
+    .modal-title{
+        color:black;
+    }
+    body .theme2,body .theme3 {
+      color: var( --bs-dark);
+    }
+
+   .layout-main  {
+      background-color: #000415;
+    }
+    .theme2 .layout-main  {
+      background-color: #FFF6FB;
+    }
+    .theme3 .layout-main  {
+      background-color: #FFFFFF;
+    }
+
+</style>
+<div class="infusion-page d-flex">
+    <div class="infusion-left col">
+        <div class="container-fluid infusion">
+            <div class="d-flex justify-content-between">
+                <div>
+                    <span>住院人数:</span>
+                    <span class="h4" style="color:#14D400;">
+                         <PatientNumberComponent></PatientNumberComponent>
+                    </span>
+                </div>
+                <ul class="d-flex justify-content-between" style="width:500px;">
+                    <li class="d-flex"><div style="width: 30px;height: 20px;background: #FF0000;border-radius: 4px;" ></div><span class="mx-2">一级护理</span> </li>
+                    <li class="d-flex"><div style="width: 30px;height: 20px;background: #FF49A5;border-radius: 4px;" ></div> <span class="mx-2">二级护理</span></li>
+                    <li class="d-flex"><div style="width: 30px;height: 20px;background: #00F9D9;border-radius: 4px;" ></div> <span class="mx-2">三级护理</span></li>
+                    <li class="d-flex"><div style="width: 30px;height: 20px;background: #B5FF4C;border-radius: 4px;" ></div> <span class="mx-2">四级护理</span></li>
+                </ul>
+            </div>
+            @if (PatientCardInfoList != null)
+            {
+                <div class="row col row-cols-md-1 row-cols-lg-2 row-cols-xl-3 row-cols-xxl-3 row-cols-y1-4 row-cols-y2-5 row-cols-y3-6 row-cols-y4-7 row-cols-y5-8 row-cols-y6-9 row-cols-y7-10 row-cols-y8-11">
+                   
+                    @for (int i = 0; i < PatientCardInfoList.Count; i++)
+                    {
+                        <InfusionCardComponent PatientCardInfo="PatientCardInfoList[i]"></InfusionCardComponent>
+                    }
+                </div>
+            }
+            </div>
+    </div>
+    <div class="infusion-right px-2" style="width:298px;"> 
+        <CascadingValue Value="WarningInfoList">
+            <InfusionRightSider></InfusionRightSider>
+        </CascadingValue>
+    </div>
+</div>
+
+
+
+

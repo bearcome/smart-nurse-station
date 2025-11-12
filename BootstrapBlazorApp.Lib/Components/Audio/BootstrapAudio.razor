@@ -1,0 +1,12 @@
+@inherits BootstrapComponentBase
+
+<div class="audio-container">
+    <CascadingValue Value="this" IsFixed="true">
+        @foreach (var option in Audios)
+        {
+            <AudioBox @key="@option"  Option="@option" />
+        }
+    </CascadingValue>
+</div>
+
+

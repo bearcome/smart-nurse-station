@@ -1,0 +1,532 @@
+/*通用*/
+.layout.is-page .layout-main {
+  min-height: calc(100vh - 50px) !important;
+}
+
+body, .form-control, .dropdown-menu, .form-select, .btn:not(.btn-xs):not(.btn-sm):not(.btn-md):not(.btn-lg):not(.btn-xl), .input-group-text {
+  font-size: 1rem !important;
+}
+
+header {
+  font-size: 1.25rem;
+}
+
+  header nav a {
+    color: white !important;
+  }
+
+  header nav > a {
+    width: 190px;
+  }
+
+.fullscreen i {
+  margin: 0 !important;
+}
+
+.carelevel1 {
+  border-color: #FF0000;
+}
+.carelevel2 {
+  border-color: #FF49A5;
+}
+.carelevel3 {
+  border-color: #00F9D9;
+}
+.carelevel4 {
+  border-color: #B5FF4C;
+}
+
+/*医保*/
+.insurance-yb:after {
+  content: "\533b\4fdd";
+  background: #62BEFF;
+  padding: 1px 4px;
+  border-radius: 5px;
+}
+/*农合*/
+.insurance-nh:after {
+  content: "\519c\5408";
+  background: #72FFE9;
+  padding: 1px 4px;
+  border-radius: 5px;
+}
+/*自费*/
+.insurance-zf:after {
+  content: "\81ea\8d39";
+  background: #FFD200;
+  padding: 1px 4px;
+  border-radius: 5px;
+}
+
+.infusion-left .card .card-header .bed {
+  font-weight: bold;
+}
+
+.infusion-left .card .card-body {
+  font-weight: 400;
+}
+
+.infusion-left .card-header:first-child {
+  border-radius: 0 !important;
+}
+
+.layout-header .logo {
+  height: 1.5rem;
+}
+
+.layout .layout-header {
+  justify-content: space-between;
+}
+
+.infusion-left .card .bottle-warn {
+  background: url(../images/bottle-warn.png) no-repeat center;
+  width: 49px;
+  height: 70px;
+}
+
+.infusion-page .card .card-header .phone-call {
+  width: 4rem;
+  text-align: end;
+}
+
+  .infusion-page .card .card-header .phone-call > img {
+    height: 1.5rem;
+  }
+
+/*通知*/
+.infusion-right .note-card .card-body .row :nth-child(2n+1) span.note-icon:after {
+  content: "\901a\77e5";
+  color: #A27DFF;
+  border: 1px solid #A27DFF;
+  border-radius: 7px;
+  padding: 0 4px;
+}
+/*公告*/
+.infusion-right .note-card .card-body .row :nth-child(2n+2) span.note-icon:after {
+  content: "\516c\544a";
+  color: #C09326;
+  border: 1px solid #C09326;
+  border-radius: 7px;
+  padding: 0 4px;
+}
+
+.info-overview p {
+  margin-bottom: 0 !important;
+}
+
+.info-overview .nurse-bed > div.card-body > div > span {
+  border-radius: 4px;
+  padding-right: 0.2rem;
+  padding-left: 0.2rem;
+}
+
+.info-overview .nurse-bed > div.card-body > div.duty > span:nth-child(4n+2) {
+  background: #FFBDC2;
+}
+
+.info-overview .nurse-bed > div.card-body > div.duty > span:nth-child(4n+3) {
+  background: #AAA1CE;
+}
+
+.info-overview .nurse-bed > div.card-body > div.duty > span:nth-child(4n+4) {
+  background: #F4A235;
+}
+
+.info-overview .nurse-bed > div.card-body > div.duty > span:nth-child(4n+5) {
+  background: #A8CC34;
+}
+
+/*  护理项床位*/
+.info-overview .overview-body div.row .bed > span {
+  border-radius: 4px;
+  padding: 0.25rem;
+  margin: 0 0.5rem;
+}
+
+.info-overview .overview-body div.row:nth-child(3n+1) .bed span:nth-child(4n+1) {
+  background: #00F9D9;
+}
+
+.info-overview .overview-body div.row:nth-child(3n+1) .bed span:nth-child(4n+2) {
+  background: #FF0000;
+}
+
+.info-overview .overview-body div.row:nth-child(3n+1) .bed span:nth-child(4n+3) {
+  background: #B5FF4C;
+}
+
+.info-overview .overview-body div.row:nth-child(3n+1) .bed span:nth-child(4n+4) {
+  background: #FF49A5;
+}
+
+.info-overview .overview-body div.row:nth-child(3n+2) .bed span:nth-child(4n+1) {
+  background: #FF0000;
+}
+
+.info-overview .overview-body div.row:nth-child(3n+2) .bed span:nth-child(4n+2) {
+  background: #B5FF4C;
+}
+
+.info-overview .overview-body div.row:nth-child(3n+2) .bed span:nth-child(4n+3) {
+  background: #FF49A5;
+}
+
+.info-overview .overview-body div.row:nth-child(3n+2) .bed span:nth-child(4n+4) {
+  background: #00F9D9;
+}
+
+.info-overview .overview-body div.row:nth-child(3n+3) .bed span:nth-child(4n+1) {
+  background: #B5FF4C;
+}
+
+.info-overview .overview-body div.row:nth-child(3n+3) .bed span:nth-child(4n+2) {
+  background: #FF49A5;
+}
+
+.info-overview .overview-body div.row:nth-child(3n+3) .bed span:nth-child(4n+3) {
+  background: #00F9D9;
+}
+
+.info-overview .overview-body div.row:nth-child(3n+3) .bed span:nth-child(4n+4) {
+  background: #FF0000;
+}
+
+
+
+/*主题相关样式*/
+.theme1-color {
+  background-color: #32436F;
+}
+
+.theme2-color {
+  background-color: #FF619C;
+}
+
+.theme3-color {
+  background-color: #00C4B4;
+}
+
+
+.layout.is-page .layout-header {
+  background-color: #0D1529;
+}
+
+.layout.is-page.theme2 .layout-header {
+  background-color: #FF619C;
+}
+
+.layout.is-page.theme3 .layout-header {
+  background-color: #00C4B4;
+}
+
+
+header .dropdown-menu-dark {
+  background-color: #0D1529 !important;
+}
+
+.theme2 header .dropdown-menu-dark {
+  background-color: #FF619C !important;
+}
+
+.theme3 header .dropdown-menu-dark {
+  background-color: #00C4B4 !important;
+}
+
+
+.card .card-header {
+  background-color: #32436F;
+}
+
+.theme2 .card .card-header {
+  background-color: #FFCCE4;
+}
+
+.theme3 .card .card-header {
+  background-color: #D8EFED;
+}
+
+
+.infusion-left .card {
+  min-width: 300px;
+  height: 180px;
+  background: linear-gradient(-3deg, #112248, #081432);
+  border-style: solid;
+  border-width: 6px 1px 1px 1px;
+  border-radius: 0px 0px 10px 10px;
+}
+
+.theme2 .infusion-left .card {
+  background: linear-gradient(-3deg, #fff1f9, #fff6fb);
+}
+
+.theme3 .infusion-left .card {
+  background: white;
+}
+
+
+.infusion-left .card .bottle-container {
+  width: 60px;
+  font-size: 0.875rem;
+  color: #00F9D9;
+}
+
+.theme2 .infusion-left .card .bottle-container {
+  color: #14D400;
+}
+
+.theme3 .infusion-left .card .bottle-container {
+  color: #14D400;
+}
+
+.infusion-left .card .bottle {
+  background: url(../images/bottle-blue.png) no-repeat center;
+  width: 49px;
+  height: 70px;
+}
+
+.theme2 .infusion-left .card .bottle {
+  background: url(../images/bottle-green.png) no-repeat center;
+}
+
+.theme3 .infusion-left .card .bottle {
+  background: url(../images/bottle-green.png) no-repeat center;
+}
+
+
+.infusion-right .card {
+  min-width: 300px;
+  min-height: 30vh;
+  background: linear-gradient(-3deg, #112248, #081432);
+  border-style: solid;
+  border-width: 1px;
+  border-radius: 0px;
+}
+
+.theme2 .infusion-right .card {
+  background: #fff7fb;
+}
+
+.theme3 .infusion-right .card {
+  background: white;
+}
+
+
+header nav .active {
+  background-size: 100% 100% !important;
+  background-repeat: no-repeat;
+  background: url(../images/tab.png);
+  font-weight: bold;
+}
+
+.theme2 header nav .active {
+  background: url(../images/tab1.png);
+}
+
+.theme3 header nav .active {
+  background: url(../images/tab2.png);
+}
+
+
+header .time {
+  flex: 2;
+  font-size: 1.5rem;
+  color: #50FF7D;
+  line-height: 90%;
+}
+
+.theme3 header .time {
+  color: white;
+}
+
+
+.info-overview .card {
+  background: linear-gradient(-3deg, #112248, #081432);
+  border: 1px solid #051C61;
+  border-radius: 10px;
+}
+
+.theme2 .info-overview .card {
+  background: #fff7fb;
+  border: 1px solid #FFCFE1;
+}
+
+.theme3 .info-overview .card {
+  background: white;
+  border: 1px solid #CAEAE7;
+}
+
+.info-overview .pcount {
+  width: 230px;
+  height: 230px;
+  background: url('../images/pcount-bg.png')
+}
+
+.theme2 .info-overview .pcount {
+  background: url('../images/pcount-bg1.png')
+}
+
+.theme3 .info-overview .pcount {
+  background: url('../images/pcount-bg2.png')
+}
+
+
+.info-overview .pcount .pcount-num {
+  color: #00F9D9;
+  margin-top: 65px;
+  font-size: 4rem;
+}
+
+.theme3 .info-overview .pcount .pcount-num {
+  color: white;
+}
+
+
+.info-overview .msg .fa-commenting {
+  color: #00F9D9;
+}
+
+.theme2 .info-overview .msg .fa-commenting {
+  color: #9257ff;
+}
+
+.theme3 .info-overview .msg .fa-commenting {
+  color: #ffa200;
+}
+
+
+.info-overview .nurse-bed .nurse-bed-head span:before {
+  background: url(../images/bed.png) no-repeat center left;
+  width: 2rem;
+  content: "";
+}
+
+.theme2 .info-overview .nurse-bed .nurse-bed-head span:before {
+  background: url(../images/bed1.png) no-repeat center left;
+}
+
+.theme3 .info-overview .nurse-bed .nurse-bed-head span:before {
+  background: url(../images/bed2.png) no-repeat center left;
+}
+
+
+.info-overview .overview-body div.divider-x {
+  width: 100%;
+  height: 1px;
+  background: #3C4B72;
+}
+
+.theme2 .info-overview .overview-body div.divider-x {
+  background-color: pink;
+}
+
+.theme3 .info-overview .overview-body div.divider-x {
+  background-color: #CAEAE7;
+}
+
+
+.info-overview .overview-body div.divider-y {
+  width: 1px;
+  background: #3C4B72;
+}
+
+.theme2 .info-overview .overview-body div.divider-y {
+  background: pink;
+}
+
+.theme3 .info-overview .overview-body div.divider-y {
+  background: #CAEAE7;
+}
+
+.info-overview .note-info span {
+  padding-left: .25rem;
+  padding-right: .25rem;
+  margin-right: 0.5rem;
+  width: 22px;
+  height: 14px;
+  background: #5785FF;
+  border-radius: 2px;
+}
+
+.theme2 .info-overview .note-info span {
+  background: #FF619C;
+}
+
+.theme3 .info-overview .note-info span {
+  background: #00C4B4;
+}
+
+.theme2 .fa-mars {
+  color: var(--bs-blue);
+}
+
+.theme3 .fa-mars {
+  color: var(--bs-blue);
+}
+
+.theme2 .fa-venus {
+  color: var(--bs-pink);
+}
+
+.theme3 .fa-venus {
+  color: var(--bs-pink);
+}
+
+
+/*输液监护-输液泵-Start*/
+
+.infusionpump .card {
+  min-width: 360px;
+  height: 200px;
+  border-radius: 10px;
+  border: 1px solid #CBDFFB;
+}
+
+  .infusionpump .card .card-header {
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+  }
+
+.infusionpump .card {
+  background: rgba(15, 30, 66, 1);
+}
+
+.theme2 .infusionpump .card {
+  background: linear-gradient(-3deg, #fff1f9, #fff6fb);
+}
+
+.theme3 .infusionpump .card {
+  background: #F9FFFF;
+}
+
+.infusionpump .bottle {
+  width: 88px;
+  height: 132px;
+  margin:0 -1px;
+  background: url('../images/pump-bg-dark.png') no-repeat center;
+  background-size: 100% 100%;
+}
+
+.theme2 .infusionpump .bottle {
+  background: url('../images/pump-bg-pink.png') no-repeat center;
+}
+
+.theme3 .infusionpump .bottle {
+  background: url('../images/pump-bg-cyan.png') no-repeat center;
+}
+
+.infusionpump .bottle hr {
+  width: 68px;
+  height: 1px;
+  border: 1px solid #0F1E42;
+}
+
+.infusionpump .cover {
+  background: rgba(0, 0, 0, 0.6) url('../images/warn.png') top center no-repeat;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  color: black;
+  padding-top: 60px;
+}
+
+/*输液监护-输液泵-End*/

@@ -1,0 +1,45 @@
+@page "/room/index"
+
+<div class="form-inline pb-3">
+    <div class="row">
+        <div class="form-group col-3 col-sm-3">
+            <BootstrapInput @bind-Value="@SearchModel.RoomNO" TValue="string" placeholder="病房" />
+        </div>
+        <div class="form-group col-9 col-sm-9">
+            <Button ButtonType="ButtonType.Button" Icon="fa fa-fw fa-search" Text="搜索" OnClick="@(async()=>await TableRel.OnSearch())" IsAsync="true" />
+            <Button ButtonType="ButtonType.Button" Icon="fa fa-plus-circle" Text="新增" OnClick="@(async()=>await OnAddRoom())" IsAsync="true" />
+            <AuthorizeView Context="authorizeContext" Roles="@nameof(SmartNurseStation.DBModel.Role.SysAdmin)">
+                <Authorized>
+                     
+                </Authorized>
+            </AuthorizeView>
+        </div>
+    </div>
+</div>
+
+
+<Table TItem="SmartNurseStation.ViewModel.RoomModel.RoomView" @ref="TableRel"
+       IsPagination="true" PageItemsSource="@PageItemsSource"
+       IsStriped="true" IsBordered="true"
+       ShowToolbar="false" ShowDefaultButtons="false" ShowSearch="false" IsMultipleSelect="false"
+       ShowExtendButtons="true" ExtendButtonColumnWidth="100"
+       OnQueryAsync="@OnQueryAsync">
+
+    <TableColumns>
+        <TableColumn @bind-Field="@context.RoomNO" />
+        <TableColumn @bind-Field="@context.DepartmentName" />
+    </TableColumns>
+    <RowButtonTemplate>
+        <TableCellButton Size="Size.ExtraSmall" Color="Color.Success" Icon="fa fa-edit"  Text="编辑" @onclick="@(async () => await OnEditRoom(context) )" />
+        <TableCellButton Size="Size.ExtraSmall" Color="Color.Warning" Icon="fa fa-stop-circle-o" Text="删除" @onclick="@(async () => await OnDeleteRoom(context) )" />
+         <AuthorizeView Context="authorizeContext" Roles="@nameof(SmartNurseStation.DBModel.Role.SysAdmin)">
+            <Authorized>
+               
+           </Authorized>
+        </AuthorizeView>
+    </RowButtonTemplate>
+</Table>
+
+
+
+

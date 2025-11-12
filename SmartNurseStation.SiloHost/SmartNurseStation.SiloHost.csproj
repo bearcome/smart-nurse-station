@@ -1,0 +1,65 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <Platforms>AnyCPU;x86;x64</Platforms>
+    <Configurations>Debug;Release;DemoRelease</Configurations>
+
+  </PropertyGroup>
+  
+  <PropertyGroup>
+    <ServerGarbageCollection>true</ServerGarbageCollection>
+    <ConcurrentGarbageCollection>true</ConcurrentGarbageCollection>
+    <RunAnalyzersDuringBuild>false</RunAnalyzersDuringBuild>
+    <OutputType>Exe</OutputType>
+    
+  </PropertyGroup>
+  
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="6.0.1" />
+    <PackageReference Include="Microsoft.Extensions.Hosting.WindowsServices" Version="6.0.0" />
+    <PackageReference Include="Microsoft.Orleans.Analyzers" Version="3.6.2">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.Orleans.Clustering.AdoNet" Version="3.6.2" />
+    <PackageReference Include="Microsoft.Orleans.Core" Version="3.6.2" />
+    <PackageReference Include="Microsoft.Orleans.OrleansRuntime" Version="3.6.2" />
+    <PackageReference Include="Microsoft.Orleans.Persistence.AdoNet" Version="3.6.2" />
+    <PackageReference Include="Microsoft.Orleans.Reminders.AdoNet" Version="3.6.2" />
+    <PackageReference Include="Microsoft.Orleans.Server" Version="3.6.2" />
+    <PackageReference Include="MySql.Data" Version="8.0.29" />
+    <PackageReference Include="NLog" Version="4.7.15" />
+    <PackageReference Include="NLog.Extensions.Logging" Version="1.7.4" />
+    <PackageReference Include="OrleansDashboard" Version="3.6.2" />
+    <PackageReference Include="Pomelo.EntityFrameworkCore.MySql" Version="6.0.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SmartNurseStation.Constant\SmartNurseStation.Constant.csproj" />
+    <ProjectReference Include="..\SmartNurseStation.DBUtility\SmartNurseStation.DBUtility.csproj" />
+    <ProjectReference Include="..\SmartNurseStation.Grains.DataTransfer\SmartNurseStation.Grains.DataTransfer.csproj" />
+    <ProjectReference Include="..\SmartNurseStation.Grains\SmartNurseStation.Grains.csproj" />
+    <ProjectReference Include="..\SmartNurseStation.IGrains\SmartNurseStation.IGrains.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="CADll.dll">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="hisinterface.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="nlog.config">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="casettings.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="silosettings.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+  <ProjectExtensions><VisualStudio><UserProperties /></VisualStudio></ProjectExtensions>
+
+</Project>

@@ -1,0 +1,21 @@
+@page "/nurse/index"
+
+
+<AuthorizeView Context="authorizeContext">
+    <Authorized>
+        <Table TItem="SmartNurseStation.DBModel.Nurse" @ref="TableRel"
+               IsPagination="true" PageItemsSource="@PageItemsSource"
+               IsStriped="true" IsBordered="true" EditDialogSize="Size.Small"
+               ShowExtendButtons="authorizeContext.User.IsInRole(nameof(SmartNurseStation.DBModel.Role.Admin))" ClickToSelect="true"
+               ShowToolbar="authorizeContext.User.IsInRole(nameof(SmartNurseStation.DBModel.Role.Admin))"
+               ShowDefaultButtons="authorizeContext.User.IsInRole(nameof(SmartNurseStation.DBModel.Role.Admin))" ShowSearch="false" IsMultipleSelect="false"
+               OnAddAsync="OnAddAsync" OnDeleteAsync="OnDelete" OnSaveAsync="OnSaveAsync"
+               OnQueryAsync="OnQueryAsync">
+            <TableColumns>
+                <TableColumn @bind-Field="@context.NurseName"  />
+            </TableColumns>
+        </Table>
+    </Authorized>
+</AuthorizeView>
+
+

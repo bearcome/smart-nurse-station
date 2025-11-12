@@ -1,0 +1,22 @@
+<AuthorizeView>
+    <Authorized>
+        <div class="btn w-100">
+            Hello, @context.User.Identity!.Name!
+        </div>
+        <Divider></Divider>
+        <div class="btn btn-primary w-100">
+            <a class="text-white" href="javascript:void(0);" @onclick="OnUpdatePwd" >修改密码</a>
+        </div>
+        <Divider></Divider>
+        <div class="btn btn-primary w-100">
+            <a class="text-white" href="/logout">登出</a>
+        </div>
+        <Divider></Divider>
+    </Authorized>
+    <NotAuthorized>
+        <div class="btn btn-info w-100">
+             <a class="text-white" href="/login">登录</a>
+        </div>
+        
+    </NotAuthorized>
+</AuthorizeView>

@@ -1,0 +1,59 @@
+{
+  "hisApiOptions": {
+    "enableHisApi": true,
+    "apiBaseUrl": "http://localhost:5005",
+    "patientPageQueryApi": "api/demo/pagelist"
+  },
+  "responseOptions": {
+    "enable": true,
+    "responseCode": "stateCode",
+    "successCode": 200,
+    "data": "data"
+  },
+  "pageListOptions": {
+    "totalCount": "totalCount",
+    "pageIndex": "pageIndex",
+    "pageSize": "pageSize",
+    "items": "items"
+  },
+  "patientOptions": {
+    "patientNO": "patientNO",
+    "patientName": "patientName",
+    "encounter": "encounter",
+    "medicalInsurance": "medicalInsurance",
+    "careLevel": "careLevel",
+    "gender": "gender",
+    "birthday": "birthday",
+    "inHospitalDate": "inHospitalDate",
+    "age": "age",
+    //"BedId": "BedId".
+    "allergy": "allergy",
+    "mainDoctor": "mainDoctor",
+    "mainNurse": "mainNurse",
+    "nursingTags": "nursingTags",
+    "dietTags": "dietTags"
+  },
+  "careLevelOptions": {
+    "careLevel1": [ "一级", "一级护理", "1" ],
+    "careLevel2": [ "二级", "二级护理", "2" ],
+    "careLevel3": [ "三级", "三级护理", "3" ],
+    "careLevel4": [ "四级", "四级护理", "4" ]
+  },
+  "genderOptions": {
+    "man": [ "男", "男性" ],
+    "woman": [ "女", "女性" ]
+  },
+  "insuranceOptions": {
+    "none": [ "无", "自费" ],
+    "RuralCooperation": [ "农合", "农村合作医疗" ],
+    "Employee": [ "医保", "职工医保" ]
+  },
+  "pageQueryOptions": {
+    "pageIndex": "pageIndex",
+    "pageSize": "pageSize",
+    "sortProp": "sortProp",
+    "isAsc": "isAsc"
+  }
+
+
+}

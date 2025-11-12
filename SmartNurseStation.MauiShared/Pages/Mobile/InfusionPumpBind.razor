@@ -1,0 +1,84 @@
+@using SmartNurseStation.Common.Extensions
+
+<Collapse>
+    <CollapseItems>
+        <CollapseItem Text="病人信息" IsCollapsed="false">
+            @if (PatientCard == null)
+            {
+                <Empty Text="暂无信息，请扫描输入" />
+            }
+            else
+            {
+                <div class="row">
+                    <div class="col-6">
+                      姓名:@PatientCard.PatientName
+                    </div>
+                    <div class="col-6">
+                      床位:@PatientCard.BedNO
+                    </div>
+                    <div class="col-6">
+                      年龄:@PatientCard.PatientAge
+                    </div>
+                    <div class="col-6">
+                      性别:@PatientCard.Gender.ToDisplayName()
+                    </div>
+                    <div class="col-6">
+                      医保:@PatientCard.MedicalInsurance.ToDisplayName()
+                    </div>
+                    <div class="col-6">
+                      护理级别:@PatientCard.CareLevel.ToDisplayName()
+                    </div>
+                    <div class="col-6">
+                      诊断:@PatientCard.Encounter
+                    </div>
+                    <div class="col-6">
+                      医嘱:@PatientCard.MedicalAdvice
+                    </div>
+              </div>
+
+            }
+            
+        </CollapseItem>
+        <CollapseItem Text="输液秤信息" IsCollapsed="false">
+
+            @if (InfusionPump == null)
+            {
+                <Empty Text="暂无信息，请扫描输入" />
+            }
+            else
+            {
+                <div class="row">
+                    <div class="col-6">
+                      编号:@InfusionPump.NetId
+                    </div>
+                      <div class="col-6">
+                      名称:@InfusionPump.PumpName
+                    </div>
+                     <div class="col-6">
+                      型号:@InfusionPump.PumpModel.ToDisplayName()
+                    </div>
+                     
+                </div>
+            }
+            
+        </CollapseItem>
+    </CollapseItems>
+</Collapse>
+
+ <div class="row py-2">
+    <div class="col-3 text-center">
+        <Button Text="绑定" IsDisabled="DisableBindBtn" OnClick="async()=> await BindPatientPump()"></Button>
+    </div>
+     <div class="col-3 text-center">
+        <Button Text="重置" OnClick="()=> Reset()" ></Button>
+    </div>
+    <div class="col-6 text-center">
+        <Switch @bind-Value="AutoConfirm" OnColor="Color.Success" OnText="自动确认" OffText="手动确认"></Switch>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-12">
+        <Progress   IsStriped="true" Value="ProcessValue" Color="Color.Success" IsShowValue="true" Height="32"></Progress>
+    </div>
+</div>

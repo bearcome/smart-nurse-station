@@ -1,0 +1,67 @@
+@page "/patientForm"
+
+
+
+<ValidateForm  class="form-inline"  OnValidSubmit="SavePatient"  Model="PatientModel">
+    <div class="row">
+        <div class="form-group col-6 pb-2">
+            <BootstrapInput @bind-Value="@PatientModel.PatientName" DisplayText="姓名" />
+        </div>
+        <div class="form-group col-6 pb-2">
+            <BootstrapInputNumber @bind-Value="@PatientModel.Age" DisplayText="年龄" />
+        </div>
+
+        <div class="form-group col-6 pb-2">
+            <DateTimePicker @bind-Value="@PatientModel.InHospitalDate" DisplayText="住院日期" />
+        </div>
+        <div class="form-group col-6 pb-2">
+            <Select @bind-Value="@PatientModel.Gender" DisplayText="性别" />
+        </div>
+        <div class="form-group col-6 pb-2">
+            <Select @bind-Value="@PatientModel.MedicalInsurance" DisplayText="医保" />
+        </div>
+        <div class="form-group col-6 pb-2">
+            <Select @bind-Value="@PatientModel.CareLevel" DisplayText="护理级别" />
+        </div>
+        <div class="form-group col-6 pb-2">
+            <DateTimePicker @bind-Value="@PatientModel.Birthday" DisplayText="生日" />
+        </div>
+        <div class="form-group col-6 pb-2">
+            @if (BedSelectedItems != null)
+            {
+                <Select @bind-Value="@PatientModel.BedId" Items="@BedSelectedItems" DisplayText="床位" />
+            }
+        </div>
+        <div class="form-group col-12 pb-2">
+            @if (AllergySelectedItems != null)
+            {
+                <CheckboxList @bind-Value="@PatientModel.Allergy" Items="@AllergySelectedItems" DisplayText="过敏史" />
+            }
+        </div>
+        <div class="form-group col-12 pb-2" >
+            @if (NursingTagSelectedItems != null)
+            {
+                <CheckboxList @bind-Value="@PatientModel.NursingTags" Items="@NursingTagSelectedItems" DisplayText="护理事项" />
+            }
+        </div>
+        <div class="form-group col-12 pb-2">
+            @if (DietSelectedItems != null)
+            {
+                <CheckboxList @bind-Value="@PatientModel.DietTags" Items="@DietSelectedItems" DisplayText="饮食注意" />
+            }
+        </div>
+        <div class="form-group col-12 pb-2">
+            <BootstrapInput @bind-Value="@PatientModel.Encounter"  DisplayText="诊断" />
+        </div>
+        <div class="form-group col-6 pb-2">
+            <BootstrapInput @bind-Value="@PatientModel.MainDoctor" DisplayText="主治医师" />
+        </div>
+        <div class="form-group col-6 pb-2">
+            <BootstrapInput @bind-Value="@PatientModel.MainNurse" DisplayText="责任护士" />
+        </div>
+        <div class="form-group text-center col-12">
+            <Button ButtonType="@ButtonType.Submit" Icon="fa fa-fw fa-save" IsAsync="true" Text="提交表单" />
+        </div>
+
+    </div>
+</ValidateForm>

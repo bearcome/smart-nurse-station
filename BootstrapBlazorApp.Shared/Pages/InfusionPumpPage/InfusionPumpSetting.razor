@@ -1,0 +1,18 @@
+@page "/infusionpump/setting"
+
+<Table TItem="SmartNurseStation.DBModel.InfusionPumpThreshold" @ref="TableRel"
+       IsPagination="false" PageItemsSource="@PageItemsSource"
+       IsStriped="true" IsBordered="true" ShowExtendButtons="true" ClickToSelect="true"
+       ShowToolbar="true" ShowDefaultButtons="true" ShowSearch="false" IsMultipleSelect="false"
+       ShowAddButton="true" ShowEditButton="true" ShowDeleteButton="true"
+       OnAddAsync="OnAddAsync" OnDeleteAsync="OnDelete" OnSaveAsync="OnSaveAsync"
+       OnQueryAsync="OnQueryAsync">
+    <TableColumns>
+        <TableColumn @bind-Field="@context.InfusionThresholdId" Visible="false"  IsReadonlyWhenEdit="true" />
+        <TableColumn @bind-Field="@context.WeightThreshold" />
+    </TableColumns>
+</Table>
+
+
+
+

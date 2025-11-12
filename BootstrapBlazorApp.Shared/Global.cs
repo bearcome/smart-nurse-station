@@ -1,0 +1,15 @@
+global using System.ComponentModel;
+global using System.Diagnostics.CodeAnalysis;
+global using System.Text;
+global using BootstrapBlazor.Components;
+global using BootstrapBlazorApp.Lib.Components.Base;
+global using BootstrapBlazorApp.Lib.Formatter;
+global using BootstrapBlazorApp.Lib.Services;
+global using BootstrapBlazorApp.Shared.Data;
+global using BootstrapBlazorApp.Shared.Services;
+global using Microsoft.AspNetCore.Components;
+global using Microsoft.AspNetCore.Components.Forms;
+global using SmartNurseStation.Common;
+global using SmartNurseStation.DBModel;
+global using SmartNurseStation.ViewModel;
+global using SmartNurseStation.ViewModel.Common;

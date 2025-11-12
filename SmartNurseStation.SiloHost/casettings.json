@@ -1,0 +1,19 @@
+{
+  "CAOptions": {
+    "SwitchOn": true,
+    "CACenterIp": "192.168.1.30",
+    "CACenterPort": 5005,
+    "ClientPort": 9004,
+    "Token": "F09212981F8CCABC",
+    "CAList": [
+      {
+        "CANo": 1,
+        "CallerList": [],
+        "ReceiverList": [ "1238001","1238002" ]
+      }
+
+    ]
+
+  }
+
+}
